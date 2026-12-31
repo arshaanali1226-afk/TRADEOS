@@ -1,0 +1,12 @@
+restored_originals/
+work/
+.env*
+__pycache__/
+*.pyc
+master/objects/
+/archive/005.zip
+/archive/038.zip
+/archive/040.zip
+/archive/049.zip
+/master/originals/TradeOS.html
+original_project/

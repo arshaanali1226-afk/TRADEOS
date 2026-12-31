@@ -1,0 +1,18 @@
+['ADA', 'BCH', 'BNB', 'BTC', 'ETC', 'ETH', 'LINK', 'LTC', 'TRX', 'XLM', 'XRP']
+         panel  days  rebalance_day  cost  return_pct     dd_pct
+8   continuous   200              1     1   30.839092  15.512595
+9   continuous   200              1     2   23.348698  17.740574
+32      recent   200              1     1   -0.645821   5.945038
+33      recent   200              1     2   -2.513218   6.437875
+                       min     median        max
+panel      cost                                 
+continuous 1      9.705415  23.560196  34.340664
+           2      2.998951  17.335142  27.072620
+recent     1    -10.901172  -7.931201  -0.349818
+           2    -12.626006  -9.571900  -2.116799
+         panel basket policy  ...     dd_pct       fees  rebalance_days
+0      2020-21    BTC   hold  ...   9.638288  21.295472              25
+36        2024    BTC   hold  ...   4.154886  10.699931              13
+72  continuous    BTC   hold  ...  17.251485  49.864145              85
+
+[3 rows x 8 columns]

@@ -1,0 +1,2 @@
+# Follow-up exploratory wider-stop batch
+After the first batch failed both-cost screen, test user interpretation of wider percentage stops too. This is development-only exploration on core 2022-04-01–2024-12-31. Include 4%, 6% stops and 5R, 7R, 9R targets (20–54% gross) with a 126-bar maximum hold (21 days). Same six signal families, account limits, execution and costs. Distinct grids, no holdout reuse or claim of validation. Compare all outcomes including failures. If any pass both-cost development checks, label research leads only requiring fresh data.

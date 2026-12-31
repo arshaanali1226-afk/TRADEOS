@@ -1,0 +1,11 @@
+Duplicate prevention, pending and settlement checks passed
+Ledger reconciled
+       size         sum
+asset                  
+AR        3  124.044305
+JTO       7 -192.328167
+JUP       5 -238.425293
+PYTH      8  564.932955
+RUNE      3  538.123037
+TIA       3    8.428537
+WIF       3  492.582541

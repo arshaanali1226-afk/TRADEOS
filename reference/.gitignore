@@ -1,0 +1,5 @@
+restored_originals/
+work/
+.env*
+__pycache__/
+*.pyc

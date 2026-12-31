@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TradeOS 1.0 • Research desk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f2;color:#142e2d;font:15px/1.45 system-ui,sans-serif}header{background:#10312f;color:#fff}main,.wrap{max-width:1180px;padding:22px 4%;margin:auto}header .wrap{padding-bottom:30px}header p{color:#c9deda}h1,h2,p{margin:8px 0}h1{font-size:clamp(27px,4vw,44px);letter-spacing:-1.5px;line-height:1.12;margin-top:24px}h2{font-size:21px;letter-spacing:-.4px}h3{margin:12px 0;font-size:16px}small,.label,th{font:600 11px/1.5 system-ui;letter-spacing:1px;text-transform:uppercase}nav,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}.tag{background:#f8dd99;color:#583b02;border-radius:6px;padding:5px 10px;font-weight:bold;font-size:12px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.cards>div,section{background:white;border:1px solid #d9e3dc;border-radius:12px;padding:18px;min-width:0}section{margin:16px 0;padding:22px}.cards strong{display:block;font-size:clamp(23px,3vw,32px);letter-spacing:-1px}small,.note,th{color:#54706b}.note{font-size:13px}.scroll{overflow:auto;max-height:350px;margin:12px 0}table{border-collapse:collapse;width:100%;text-align:right;font:13px/1.5 ui-monospace,monospace;font-variant-numeric:tabular-nums;white-space:nowrap}td,th{padding:9px 11px;border-bottom:1px solid #e5ece7}th{position:sticky;top:0;background:#edf4f0;z-index:1}td:first-child,th:first-child{text-align:left}button,select{border:1px solid #ccdad2;background:#fff;padding:8px;border-radius:6px;font:inherit;color:#144540;cursor:pointer}button:hover,button.on,tr.selected{background:#def1e9}button.on{border-color:#18785b}.pos{color:#006f50}.neg{color:#b33d38}.dual{display:grid;grid-template-columns:1fr 1fr;gap:18px}.dual>div{min-width:0}svg{display:block;width:100%;height:160px}a{color:inherit}details{margin:12px 0}summary{cursor:pointer;font-weight:600}label{display:inline-block;margin:4px 8px 2px 0;font-size:13px}footer{padding-bottom:32px}.hide{display:none}p{max-width:90ch}.cards .note{display:block}.top{margin:0}.tabs{display:flex;gap:6px;flex-wrap:wrap}.hint{font-size:13px;background:#eff5f2;padding:12px;border-radius:6px}
+@media(max-width:730px){.dual{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.cards>div,section{padding:13px}main{padding:12px 3%}td,th{padding:7px}button{font-size:13px}.cards small{font-size:10px}}@media print{.scroll{max-height:none}section{break-inside:avoid}}
+</style>
+<header><div class="wrap"><nav><b>TradeOS　/　Research desk　 1.0</b><span class="tag">PAPER ONLY　•　CASH</span></nav>
+<h1 id="headline">TradeOS study results</h1><p id="finding">Open this saved HTML file in a browser with JavaScript enabled to explore the results.</p>
+<small style="color:#a6ccc1">Binance spot　 /　 29 Dec 2025 – 28 Dec 2026 UTC　 /　 Hourly evaluation</small></div></header>
+<main><div class="cards top" id="cards"></div>
+<div class="tabs"><button class="on" data-tab="experiments">Strategy tests</button><button data-tab="liquidity">Volume &amp; order books</button><button data-tab="method">Models &amp; evidence</button></div>
+<div id="experiments">
+<section><h2>What the filter changed</h2><p class="note">Each row pools trades across 12 separate simulations with 10,000 USDT each. Returns are equal-weight account averages. The same setup can occur in several rows.</p><div class="scroll" id="compare"></div>
+<p class="hint">A high win rate from a handful of trades can be misleading. Check the sample size and doubled-cost result before comparing accounts.</p>
+</section>
+<section><div class="row"><h2>Inspect an account</h2><div><label>Pair <select id="pair"></select></label><label>Rule <select id="rule"></select></label><label>Filter <select id="arm"></select></label></div></div>
+<div id="account"></div>
+<div class="row"><b>Equity at daily close · USDT</b><span class="note">Green — standard costs　 Orange — doubled costs</span></div>
+<div id="chart"></div><div class="row note"><span>29 Dec 2025</span><span>28 Dec 2026</span></div>
+<p id="why" class="hint"></p>
+<details open><summary>Executed trades at standard costs</summary><div id="ledger" class="scroll"></div></details>
+</section></div>
+<div id="liquidity" class="hide"><section><div class="row"><h2>Liquidity snapshots</h2><div><label>Market <select id="market"></select></label><label>Observation <select id="round"></select></label></div></div>
+<p class="note" id="stamp"></p><div id="depthstats"></div><p class="note">Top 20 levels per side, valued in USDT. Imbalance is bid value minus ask value divided by their sum. These isolated observations are excluded from training and historical fills.</p><div class="dual"><div><h3 class="pos">Bids · resting buyers</h3><div class="scroll" id="bid"></div></div><div><h3 class="neg">Asks · resting sellers</h3><div class="scroll" id="ask"></div></div></div><h3>Estimated execution across displayed levels</h3><div id="walk" class="scroll"></div><p class="note">Static volume-weighted prices exclude fees and latency. Orders can disappear. A dash means insufficient displayed size.</p></section>
+<section><h2>Executed volume by price</h2><p class="note">28 Dec 2026 · 23:55–23:59 UTC · One verified five-minute sample per market. Buy and sell refer to the initiating side. Quantities are in base units. The order-book captures above came later.</p><div id="tapeinfo"></div><div id="profile" class="scroll"></div><p class="note">The full three-year series of hourly taker volumes is included in the project. It cannot reconstruct past resting orders.</p></section></div>
+<div id="method" class="hide"><section><h2>Did the models learn a useful ranking?</h2><p>A lower Brier score indicates better probability estimates. Compare each model against a constant forecast based on win frequency during training.</p>
+<div id="diag" class="scroll"></div><p class="note">AUC near 0.5 indicates little ranking power. Scoring covers fully settled candidate episodes, including overlapping setups. The trading ledger enforces exposure and halt constraints.</p></section>
+<section><h2>Study design</h2><p>Fit on BTC, ETH, SOL and XRP with a 24-hour gap. ADA and LINK were excluded from fitting. Prior projects used some overlapping dates. The final year is a chronological test for this run.</p>
+<p>Each long entry follows a new signal at the next hourly open. Exits follow a close below a two-ATR stop, a 24-hour time limit or a drawdown halt. Final positions close at the sample boundary. Entry caps are 19.9% per asset and 40% combined. Fees are 15 bp and slippage is 5 bp per side.</p>
+<p>Passing requires at least 300 trades, 60% wins, profit factor of 1.5 or more, positive average net profit, at most 5% drawdown and positive net profit under doubled costs. Halts trigger at hourly closes. Subsequent fills can exceed that limit.</p><h3>Workflow audit</h3><div id="audit"></div></section>
+<section><h2>Evidence behind the rules</h2><p><a href="https://hummingbot.org/blog/directional-trading-with-macd-and-bollinger-bands/">Federico Cardoso’s Hummingbot experiment</a> reports 334 trades and a net loss of 1.538%. We adapted the long entry only.</p><p><a href="https://github.com/pst-group/pysystemtrade">Rob Carver’s pysystemtrade</a> informed the volatility-scaled trend rule. His portfolio results cannot establish this variant’s performance.</p><p>Donchian and EMA provide comparisons. No independently verified profitable implementation was established. See EVIDENCE.md inside the ZIP for the source review.</p></section></div>
+<footer class="note">Offline research snapshot · Simulated USDT · No live orders, leverage, taxes or currency conversion. Results across runs overlap.</footer></main>
+<script>
+const D=/*RESULTS*/null;
+const $=id=>document.getElementById(id), put=(id,s)=>$(id).innerHTML=s, num=(x,k=2)=>x==null?'—':x.toLocaleString('en-US',{minimumFractionDigits:k,maximumFractionDigits:k}),pct=x=>x==null?'—':num(100*x,2)+'%', signed=x=>'<span class="'+(x<0?'neg':'pos')+'">'+num(x)+'</span>';
+function table(id,h,rows){put(id,'<table><thead><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>')}
+function cards(id,items){put(id,items.map(([a,b,c])=>'<div><small>'+a+'</small><strong>'+b+'</strong><span class="note">'+c+'</span></div>').join(''));$(id).classList.add('cards')}
+function options(id,values,v){put(id,values.map(x=>'<option>'+x+'</option>').join(''));$(id).value=v||values[0]}
+const all=D.comparisons, unique=k=>[...new Set(all.map(x=>x[k]))];
+const total=(arm,key)=>all.filter(x=>x.arm===arm).reduce((n,x)=>n+x[key],0),wins=total('Mean','wins'),trades=total('Mean','trades'),passed=all.filter(x=>x.pass).length;
+$('headline').textContent=passed?passed+' configurations cleared the risk checks.':'No strategy cleared the risk checks.';
+$('finding').textContent='The two-model filter took '+trades+' trades and won '+wins+'. '+total('Raw','halted')+' of 12 unfiltered accounts hit their drawdown halt. The win-rate target is 60%.';
+cards('cards',[['Hourly bars',num(D.trace[0].bars,0),'6 markets · 3 years'],['Simulations',2*all.length,'48 tests × 2 costs'],['Combined wins',trades?pct(wins/trades):'—',wins+' wins from '+trades+' trades'],['Passed',passed+' / '+all.length,'No promotion']]);
+for(const btn of document.querySelectorAll('[data-tab]'))btn.onclick=()=>{for(const b of document.querySelectorAll('[data-tab]')){b.classList.toggle('on',b===btn);$(b.dataset.tab).classList.toggle('hide',b!==btn)}};
+table('compare',['Filter','Trades','Wins','Win rate','Avg return','At 2× costs','Halts'],unique('arm').map(a=>{let rows=all.filter(r=>r.arm==a),sum=k=>rows.reduce((s,r)=>s+r[k],0);return [a==='Mean'?'Combined':a==='Raw'?'Unfiltered':a,sum('trades'),sum('wins'),pct(sum('wins')/sum('trades')),pct(sum('net')/120000),pct(sum('stress')/120000),sum('halted')+'/12']}));
+for(let k of ['pair','rule','arm']){options(k,unique(k),{rule:'BB-MACD',arm:'Mean'}[k]);$(k).onchange=account}
+function account(){
+let keys=['pair','rule','arm'],match=x=>keys.every(k=>x[k]===$(k).value),r=all.find(match),prefix=keys.map(k=>r[k]).join('|')+'|',lines=[1,2].map(i=>D.curves[prefix+i]);
+cards('account',[['Net USDT',signed(r.net),r.halted?'Halted':'No halt'],['Win rate',pct(r.win_rate),r.wins+' wins / '+r.trades+' trades'],['Profit factor',num(r.profit_factor),'Gross gains ÷ losses'],['Drawdown',pct(r.drawdown),'Hourly marks']]);
+let lo=Math.min(...lines.flat())-10,hi=Math.max(...lines.flat())+10,y=v=>150-(v-lo)/(hi-lo)*140;
+put('chart','<svg viewBox="0 0 900 160" preserveAspectRatio="none" role="img" aria-label="Daily balances at standard and double costs">'+[hi,10000,lo].map(v=>'<path d="M60 '+y(v)+' H900" stroke="#d7e3de" /><text x="0" y="'+(y(v)+4)+'" fill="#56716c" font-size="13">'+num(v,0)+'</text>').join('')+lines.map((s,i)=>'<polyline fill="none" stroke="'+(i?'#d47d38':'#00765a')+'" stroke-width="2.5" points="'+s.map((v,j)=>(60+840*j/(s.length-1))+','+y(v)).join(' ')+'"/>').join('')+'</svg>');
+let fail=[[r.trades<300,'trade count'],[r.win_rate<.6,'win rate'],[r.profit_factor<1.5,'profit factor'],[r.avg<=0,'average profit'],[r.drawdown>.05,'drawdown'],[r.stress<=0,'stress return']].filter(t=>t[0]).map(t=>t[1]);
+put('why','Net at double costs was '+signed(r.stress)+' USDT. '+(fail.length?'Failed checks include '+fail.join(', ')+'.':'Research checks passed. No automatic promotion.'));
+let f=D.trades.filter(x=>match(x)&&x.cost===1);
+if(f.length)table('ledger',['Asset','Entry UTC','Exit UTC','Reason','Net USDT'],f.map(x=>[x.asset,x.entry.slice(0,16).replace('T',' '),x.exit.slice(0,16).replace('T',' '),x.reason,signed(x.pnl)]));else put('ledger','No entries passed this filter.');
+}
+account();
+options('market',D.tape.map(t=>t.symbol));options('round',[1,2,3,4,5],5);
+function liquidity(){
+let symbol=$('market').value,ix=Number($('round').value)-1,selected=x=>x.symbol===symbol,b=D.books.filter(selected)[ix],m=D.depth.filter(selected)[ix],t=D.tape.find(selected);
+$('stamp').textContent='Received '+new Date(m.received_ms).toISOString()+'  ·  Update '+m.lastUpdateId;
+cards('depthstats',[['Spread',num(m.spread_bp,4),'basis points'],['Bid value',num(m.bid_20,0),'USDT'],['Ask value',num(m.ask_20,0),'USDT'],['Imbalance',pct(m.imbalance_20),'top 20']]);
+for(let side of ['ask','bid']){let total=0;table(side,['Price','Quantity','Cum. USDT'],b[side+'s'].map(([p,q])=>[Number(p),num(Number(q),5),num(total+=p*q,2)]))}
+table('walk',['Size USDT','Sell VWAP','Buy VWAP'],[100,2000,10000].map(q=>[q,num(m['bid_vwap_'+q],6),num(m['ask_vwap_'+q],6)]));
+cards('tapeinfo',[['Trades',num(t.fills,0),'Individual fills'],['Buy qty',num(t.buy),'Taker buys'],['Sell qty',num(t.sell),'Taker sells'],['Point of control',t.poc,'Most volume']]);
+table('profile',['Price','Buy qty','Sell qty','Delta','Fills'],D.volume_by_price.filter(selected).sort((a,b)=>b.quantity-a.quantity).map(r=>[r.price,num(r.buy,5),num(r.sell,5),num(r.delta,5),r.fills]));
+}
+$('round').onchange=$('market').onchange=liquidity;liquidity();
+table('diag',['Pair','Model','Episodes','AUC','Brier','Constant'],D.diagnostics.map(x=>[x.pair,x.model,x.episodes,num(x.auc,3),num(x.brier,4),num(x.constant_brier,4)]));
+put('audit',D.trace.map(({role,...stats})=>'<p class="hint"><b>'+role+'</b>　'+Object.entries(stats).map(([k,v])=>k.replaceAll('_',' ')+' '+v).join(' · ')+'</p>').join(''));
+</script></html>

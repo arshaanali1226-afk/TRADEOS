@@ -1,0 +1,97 @@
+sha256,archive,member,title
+d31d3cb8455342ddea1b14ac574e2b75c2d8fd1706f86a47dae919a2fa534cb0,NIFTY25.zip,README.txt,Run python batch.py with pandas and numpy installed. Source CSV in upload/. Results in INR. Full starts on session 32. Last30 and Test windows start flat and close at window end. Each Test follows the
+c0e82455771006f58dd691bf9e36746060c2288107448cccab55e57ec5aa1994,TradeOS_Candles.zip,candles/README.md,# Binance spot | BTCUSDT and ETHUSDT
+93e6f195f5f28fab6ec55ed4cf1c2752eda90366f89ceefcf978278c8eb4ccde,TradeOS_Elite_UpDown_v0.2.zip,TradeOS/v43/check.txt,fit 1 22743
+42c28fd95854370705122bda6bd3bd8fcf84188125289691334bdd440c5eef3a,TradeOS_Elite_UpDown_v0.2.zip,TradeOS/v43/README.md,# TradeOS 4.3 | Offline direction study
+6e17c787ffdafe158bdbca25b4f214dc2a546624de0a4786cba2e3aae8c5dc61,TradeOS_Elite_UpDown_v0.2.zip,TradeOS/v43/validation.txt,panel  policy  cost  trades  wins  return_pct  dd_pct  net_ex3
+1291b165011428bb957a786a832215f2a1d239e21aa028fd7d1536966e9998bb,TradeOS_Elite_UpDown_v0.2.zip,TradeOS/elite/README.md,# TradeOS Elite Intelligence v0.1 — 2026-12-30
+5547a3f4c38d165039deef03fd0d9aed5f27278d54a24c8b7cdec697aee66790,TradeOS_Elite_UpDown_v0.2.zip,TradeOS/updown/README.md,# TradeOS Elite v0.2 — UpDown research adapter
+d4eb2ec267c76a67ed96731ed355e0e65d6d3dfcd46378b71a1f7e374a8a779e,TradeOS_Elite_UpDown_v0.3.zip,TradeOS/updown/deploy/README.md,"Optional host deployment template; NOT installed or started in ChatGPT. Use a legally eligible, authorized Linux host with reliable clock synchronization, Python 3 and internet access. This service co"
+c8733ff477f008277a18145b5d57be264737ffcfb8078545e30be33b8e1c3d38,TradeOS_HighPayoff_Batch.zip,TradeOS/v12/EXTENSION.md,# Follow-up exploratory wider-stop batch
+bb2eb5bb72ebbe604c88ea0a63e28a22ff789ec5a011c470453049e938a9589f,TradeOS_HighPayoff_Batch.zip,TradeOS/v12/PROTOCOL.md,# High-payoff batch (paper only)
+69ccc887a603638be6e02aba98f01fb83ccf91843154dd3e0d90405f80682d16,TradeOS_HighPayoff_Batch.zip,TradeOS/v12/README.md,# TradeOS high-payoff research batch
+86ed47cc3305725173bbf8621637842dcc7fbc4f5b54c6e4e62bac64c398f40f,TradeOS_HighPayoff_Batch.zip,TradeOS/v12/results/tests.txt,/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated
+553b4ac16d10e723037ded75ca3be04325324c08f43adf950a280c0e14f9ddfa,TradeOS_Leverage.zip,TradeOS/v41/continuous.txt,"['ADA', 'BCH', 'BNB', 'BTC', 'ETC', 'ETH', 'LINK', 'LTC', 'TRX', 'XLM', 'XRP']"
+3237f1dd57f94742d6a1531ee89c2c88e50ac00719423be58f7f895d20d24b23,TradeOS_Leverage.zip,TradeOS/v41/check.txt,panel  days  rebalance_day  cost  return_pct    dd_pct
+7c83d4748435fb8708b3562d3fca342938d38c4fd24e3acf735f5cc1e63b2df9,TradeOS_Leverage.zip,TradeOS/v41/README.md,# TradeOS 4.1 | Offline research
+4ff2bef905f008bf3dfd6f5b7dbaa23afc7b19e6dee6898240891efb87753dbd,TradeOS_Leverage.zip,TradeOS/v41/LEVERAGE.md,# Offline leverage replay
+150313cdd8b1df2fd42e5a9ab396d27a6e916f0c1b5fe738739d676279531d5d,TradeOS_Live_Snapshot.zip,TradeOS/live12/README.md,"# TradeOS live-market snapshot — December 29, 2026"
+e4ae6b5a6cb134e5253c5710d9e6c852045b905447c3f46eedfd6a92d5f75bc2,TradeOS_daily_research_checkpoint_2026-12-31.zip,TradeOS/v44/checks.txt,"Duplicate prevention, pending and settlement checks passed"
+812ef5887f909c4ade94323aec31de5910059abdca840417736ffca209ee0474,TradeOS_daily_research_checkpoint_2026-12-31.zip,TradeOS/v44/V4.8.md,# TradeOS 4.8 | Portfolio transfer study
+1a6ce792a0624d1fa63a6226268dc0ffe89cbe76dc5d714ceb0d18f4a166d504,TradeOS_daily_research_checkpoint_2026-12-31.zip,TradeOS/v44/portfolio_check.txt,Checked 72 scenarios and 3976 trade records
+71fb026d9a466af9cbcdebb144fa84f1ba148f8b159eb5c3da3ad1a8f4941a10,TradeOS_daily_research_checkpoint_2026-12-31.zip,TradeOS/v44/portfolio_log.txt,mode  scope  cost  delay  trades  wins  return_pct  dd_pct   pf  avg_gross_pct  concurrent  corr_skips  y2025  y2026    ex3
+9728bfda63b72435802b2e46bb4f005c85087b0403a88379141f432d1da0c10c,TradeOS_daily_research_checkpoint_2026-12-31.zip,TradeOS/v44/v5/signal_check.txt,"[('ENA', 850, 850, np.True_), ('ZRO', 850, 850, np.True_), ('ZK', 850, 850, np.True_), ('STRK', 850, 850, np.True_), ('W', 850, 850, np.True_), ('ALT', 850, 850, np.True_), ('NOT', 850, 850, np.True_)"
+bc9ab405b928c888235a1805b4d618764f14db30d28d6c65a993dcc916c16dca,TradeOS_daily_research_checkpoint_2026-12-31.zip,TradeOS/v44/v5/verify5.txt,Primary replays verified: 128 daily records: 93056 trade records: 1848
+114d8ae0dbb33b63e8045c4016263e423526f85824a6e584ed8f7ffa0519825e,TradeOS_daily_research_checkpoint_2026-12-31.zip,TradeOS/v44/v5/environment.txt,Python 3.12.16
+a708667d536ffe6fee92ea81fbcdfafadf36a91bd2859347504ce412607b94ae,TradeOS_daily_research_checkpoint_2026-12-31.zip,TradeOS/v44/v5/README.md,# TradeOS 5.0 | Daily research checkpoint
+02d3872fff1cf911b70151f587f29a5899e478c4a3f73149860007b3b481c507,TradeOS_daily_research_checkpoint_2026-12-31.zip,TradeOS/v44/v5/protection_check.txt,"First minute mark crossed the simulated threshold 2025-03-21 05:13:00 {'mark_high': 2.979529, 'contract_high': 2.98, 'threshold': 2.974787, 'short_entry': 2.3523}"
+c84e0b562df6b10a4c380b79206fc9597e39c26fca2b1f4b3f6676047ef5373b,TradeOS_daily_research_checkpoint_2026-12-31.zip,TradeOS/v44/v5/followup_check.txt,"[['TAO', 850, 850, 4368, 4367, np.True_], ['ETHFI', 850, 850, 4368, 4367, np.True_], ['IO', 850, 850, 4368, 4367, np.True_], ['AXL', 850, 850, 4368, 5057, np.True_], ['TNSR', 850, 850, 4368, 5156, np."
+aecbf8b5744bb851705a7e56860e02c985319597ba840ab2454ca69f5c1e5a68,TradeOS_daily_research_checkpoint_2026-12-31.zip,TradeOS/v44/v5/protocol.md,# TradeOS 5.0 | Locked research questions
+0bcba3e905b1d1ddf6f0912235e638685d88f36f3850d061e422547f1227b610,TradeOS_daily_research_checkpoint_2026-12-31.zip,TradeOS/v44/v5/followup.md,"# Follow-up study, defined after the first transfer test"
+ba8f4bad69a11ac3b581ea41646a135ad52bdd4dc456928f0765fc2e3a02acef,TradeOS_daily_research_checkpoint_2026-12-31.zip,TradeOS/v44/v5/reproducibility.txt,signals5 OK
+a78a91dc7ff7c0ad0fd4e6c5545deed3ead6a7fd4820d3fd3f7ed7f105177bc3,TradeOS_daily_research_checkpoint_2026-12-31.zip,TradeOS/v44/V4.9.md,# TradeOS 4.9 | Daily net profit study
+ed82f16463422bc9997251f96b868e34c612ea8415d68cf42baeacbf7000c735,TradeOS_daily_research_checkpoint_2026-12-31.zip,TradeOS/v44/README.md,# TradeOS 4.4 | Seven-day short research
+ab59b1a5b99ac4fa77dfa9538c53471dabc4eabeca6b84b05c239b329eb556ce,TradeOS_daily_research_checkpoint_2026-12-31.zip,TradeOS/v44/intel/20261231/freeze.txt,31 Dec 2026 04:18 UTC. No historical news backfill into the forecast. Prospective weekly shadow comparison from Jan 7 2027. Both policies use original paper.py choice and size 15%. Shadow stays in cas
+905fb829eb7a320978e1068664a8a0a044aae77ae7def1ca673fb88d2122beac,TradeOS_daily_research_checkpoint_2026-12-31.zip,TradeOS/v44/intel/README.md,# 31 December 2026 | TradeOS checkpoint
+3a0d93c9a55696fa6a0313eb5fa4ee9a457596f2c1eb9889108a134a30f75dd8,TradeOS_daily_research_checkpoint_2026-12-31.zip,TradeOS/v44/persistence_checks.txt,baseline 1 7.6 12.7 2.26
+e3f23b3c5285bace7b8825ac1fac50d481f41fbed6ddda032901dd7bfbb220e5,TradeOS_daily_research_checkpoint_2026-12-31.zip,TradeOS/v44/V4.5.md,# TradeOS 4.5 | Persistence filter experiment
+e50cb285a5467978d0f8084b4f2b1941d69e07afea5f41369ce16ec15cc89a7f,TradeOS_daily_research_checkpoint_2026-12-31.zip,TradeOS/v44/V4.7.md,# TradeOS 4.7 | Portfolio replay
+ca4dc04ff690621fc98997e12c96c9a9b68c52db4cb4b454c6b731de5c49ae61,TradeOS_daily_research_checkpoint_2026-12-31.zip,TradeOS/v44/transfer_check.txt,"90 runs, 6704 trade records checked"
+df6b2e66d014dea449e71416eafe97ed8aaba4331152afabe5b9250e88801e28,TradeOS_daily_research_checkpoint_2026-12-31.zip,TradeOS/v44/V4.6.md,# TradeOS 4.6 | Experimental exit management
+8427070c5ce83182a9a3bca7d7ca89eaf4f1ed92b68f85408a286529fbfa06c6,TradeOS_daily_research_checkpoint_2026-12-31.zip,TradeOS/v44/risk_log.txt,hours      policy  cost  trades  wins  return_pct  dd_pct   pf  gross_pct  y2025  y2026   ex3  pauses  loss_streak
+d3c472b12b9c17574040b4cc8ebb6f5c8447c7d599cd970b229cb12e23484a58,TradeOS_v0.1.zip,TradeOS/README.md,# TradeOS v0.1 — private research prototype
+8b42198eafe0a187bda78c674f81dfdc4263bc205d0f11b2e3d7e717a6b3993b,TradeOS_v0.1.zip,TradeOS/reports/summary.md,"# Initial research report (illustrative, not investment advice)"
+a3996137c9de687853e796891b11817a4b64bdfa9db1bd5afc15d878f6f43417,TradeOS_v0.1.zip,TradeOS/reports/test_results.txt,test_bad_data (test_engine.TestEngine.test_bad_data) ... ok
+d2e0e4c41663688f203551d077c7da5c959b2d5975d40b0095fa014a38cdf648,TradeOS_v0.2.zip,TradeOS/README.md,# TradeOS 0.2 • Private research
+08fe5441d1880e64b037f6db185cb73be801e5af7838c39021039a7d6bbf2a74,TradeOS_v0.2.zip,TradeOS/reports/test_results.txt,test_bad_data (test_engine.TestEngine.test_bad_data) ... ok
+98b50c293444f108a634727c8a4a230bf1f6c2da8a75f0e570d29a6387261479,TradeOS_v0.3.zip,TradeOS/README.md,# TradeOS 0.3 | Paper research
+1fb08bc8255c959a1e299d26ba791a5929b7a5c2b91517fb35ea25ba98eb75d8,TradeOS_v0.3.zip,TradeOS/reports/test_results.txt,test_bad_data (test_engine.TestEngine.test_bad_data) ... ok
+9ff445242879a8e92440cd17195eae602d13e57e41f5445c28dbbdb22134d93d,TradeOS_v0.4.zip,TradeOS/README.md,# TradeOS 0.4 | Algorithmic paper trading
+eed8e48c1fc3c5b4777af5bb34cad5c1982e7f7c9549753f4753ee5a2754a5ec,TradeOS_v0.4.zip,TradeOS/reports/test_results.txt,test_closed (test_algo.Algo.test_closed) ... ok
+06ed9f76bd26f30e7f96171819c1f9611286eed76a0ceba862674b5c3f06386d,TradeOS_v0.5.zip,TradeOS/README.md,# TradeOS 0.5 | Strategy comparison
+9a52919bf08e9b070046ef755797664b389670dadf1cf4180bcb155d772f3613,TradeOS_v0.5.zip,TradeOS/reports/test_results.txt,test_closed (test_algo.Algo.test_closed) ... ok
+a0e46857361909f526b397180024153d22d03a3d3296c56806fcb712d00d0d56,TradeOS_v0.6.zip,TradeOS/README.md,# TradeOS 0.6 | Daily rotation research
+40bd0b398ced738398142ddecd327b8112b42ee5d8acd9050ba97249fff7aef5,TradeOS_v0.6.zip,TradeOS/reports/test_results.txt,test_closed (test_algo.Algo.test_closed) ... ok
+c8661ab818e16be8f0c38b600a04702aafdd613f9ecb1fcfac65553d769f7845,TradeOS_v0.7.zip,TradeOS/ML_PROTOCOL.md,"TradeOS 0.7: fixed daily long-only Combined rule. Existing four pairs plus DOGE/DOT, BCH/ETC, ATOM/XLM, TRX/VET, FIL/UNI, AAVE/NEAR subject to complete histories. Selection by history availability cre"
+7dcb8ad8459be3b21e1df8f2c55bc3fad1134ed184609dfaef086d540edae684,TradeOS_v0.7.zip,TradeOS/README.md,# TradeOS 0.7 | LightGBM entry filter
+94100910b8648613cf0ac042f16769c83c6a69f4ff973d0d5752e99a4abf930b,TradeOS_v0.7.zip,TradeOS/reports/test_results.txt,test_closed (test_algo.Algo.test_closed) ... ok
+6d04f3206075778e2a731054f99d75b062fd022436b86d1db2f2e480f9d9b307,TradeOS_v0.8.zip,TradeOS/README.md,# TradeOS 0.8 | One-year market data
+0bb5a5a10ee70145c29f67c75d6f0c232ef1be5f53ea456d1251caf1e46e20aa,TradeOS_v0.8.zip,TradeOS/reports/test_results.txt,test_closed (test_algo.Algo.test_closed) ... ok
+8cd3fb075cd3412ab82effd5788ac40cb6a6c08fc5efbb4530a0dcc2c3e6390e,TradeOS_v1.0.zip,TradeOS/README.md,# TradeOS 1.0 | Paper research release
+8f7fc16b2f057452ce9ac7b46babff2d0e812977e68cfb8c8260413091451231,TradeOS_v1.0.zip,TradeOS/v1/EVIDENCE.md,# What the published evidence supports
+9fed6c23039eef2900afd23c78e6bb761506ab45e51c42eab986e837a85545e3,TradeOS_v1.0.zip,TradeOS/v1/PROTOCOL.md,"# Fixed study plan, recorded before new data import"
+93e17c7732ea9ca724415683312337f56d55d40521aa06d48a1e25f42f7e79d3,TradeOS_v1.0.zip,TradeOS/v1/results/lightgbm.txt,tree
+54a66a4fe6f8ff68302096feb36c023379d593881bf6951ed8ae65828fa85a3c,TradeOS_v1.1.zip,TradeOS/README.md,# TradeOS 1.1 | Four-hour selloff study and bot review
+18811b0ed1defc16594b5296d671c1405c0b54af7e46317ab2fc086594ea5f57,TradeOS_v1.1.zip,TradeOS/v11/PROTOCOL.md,# TradeOS 1.1 study plan
+e29f9e9914174e027a453bedbf796fd68d8c8dfdab04dd58b32e4544931b3d90,TradeOS_v1.1.zip,TradeOS/v11/results/tests.txt,/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated
+3625620e7cdcf026bff52bf92280e13e86008573e7aa2e11c1e91f3873bd0824,TradeOS_v1.3.zip,TradeOS/v13/results/environment.txt,"3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]"
+de126c195eb5fef20f788aca7dd4e893aed6850b10665872e119aa007cbc6761,TradeOS_v1.3.zip,TradeOS/v13/results/replay_repeat.txt,"development 1 [('sma', np.float64(-3.77), 16), ('breakout', np.float64(4.82), 5), ('v12_high_payoff', np.float64(-1.43), 144), ('v11_mixed_native', np.float64(11.55), 485)]"
+d4799ed295fe9708ed9ac39c7379a392e989e9040bbd72355ef174e071ec4a3b,TradeOS_v1.3.zip,TradeOS/v13/results/targeted_tests.txt,test_closed_daily_and_breakout (test_v13.Tests.test_closed_daily_and_breakout) ... ok
+ab61135f00acaac577bf0ff37a6641e93ef3806baac0e2abc80f4cf8b20a546c,TradeOS_v1.3.zip,TradeOS/v13/results/Verification.md,# TradeOS v1.3 — Zerodha tutorial integration and verification
+c0397cded101220847170ad842ca15cec13f42b445c24047b28320fcdac06ceb,TradeOS_v1.3.zip,TradeOS/v13/results/verification.txt,development_breakout_1.sqlite: integrity ok; all positions settled; protective stop present
+f0ac8b725b9513b5f836fb2f4ead9578338def428b6b8a6617495b43d02e9962,TradeOS_v1.3.zip,TradeOS/v13/results/regression.txt,test_closed (test_algo.Algo.test_closed) ... ok
+c78782c40b35ae65751812aa73f735f420cc188f37da17f84cd00bbf3f929074,TradeOS_v1.3.zip,TradeOS/v13/README.md,# TradeOS v1.3 — tutorial strategy research and durable paper orders
+ad4d3eb4ee6d86dcb54c74993f7353831c32cb5908fd621c40b9c43cbb868a93,TradeOS_v2.1.zip,TradeOS/v21/tests.txt,....../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is depr
+2d7971c14728573ea1de393c0b21ec1e3cf23e285b758ae0999a86ad6b570d71,TradeOS_v2.1.zip,TradeOS/v21/README.md,# TradeOS 2.1
+f39b74aa3e16d8549786153cf10a573bd837965807e30a282702e71abe5ae019,TradeOS_v2.1.zip,TradeOS/v2/README.md,# TradeOS 2.0 offline BTC research
+b130b4d53ba4478e84c89470efe03031d3540422f9257cb38e64fefd0daae4ab,TradeOS_v2.1.zip,TradeOS/v2/regression.txt,....../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is depr
+8bbce02df3bda5784f294836e027f8aba7efcfcf31244a10bda7121afd62f1da,TradeOS_v3.1.zip,TradeOS/v3/tests.txt,....../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is depr
+9aae7652e2dbb4ba248e80c6d865bdf46f00253eb8781b940ef0e63f2763a28e,TradeOS_v3.1.zip,TradeOS/v3/frozen.txt,reversal
+720107b06367b5c3c3c6ff79de0d3a4ad24cdbcda39cf52cee6de885f07cc2d1,TradeOS_v3.1.zip,TradeOS/v3/README.md,# TradeOS 3.0
+4248476a8b7328eb5e18d868e31fcf46d29624e0ae5ce36ca82ba3eb9bbe4d49,TradeOS_v3.1.zip,TradeOS/v31/tests.txt,..
+1238fa7eae2860f6c4061bbe0308e18aa6ee749814a0f64ef555f7d405e4be8b,TradeOS_v3.1.zip,TradeOS/v31/README.md,# TradeOS 3.1 range research
+a0c8762eab3bc8cb99d7ec276e6785fa4708acb3047a327f52fb8d92794fbce0,TradeOS_v3.2.zip,TradeOS/v32/tests.txt,...
+a4ace40989b3310540f75fed5d95b34ab6552ed85533fbb63713351c3f6f273c,TradeOS_v3.2.zip,TradeOS/v32/README.md,# TradeOS 3.2
+df6c20b582f6f7f8ebc0020ddb5ace44d897781fbf4c5bbbcebbe6ff1fe49331,TradeOS_v3.3.zip,TradeOS/v33/tests.txt,"Matched both v3.2 baselines, ledger and halt checks passed, future truncation passed"
+9f5eb5c14683425e6f111725724f2f82c4b957909fd6aab26d38bf55d9cd33d2,TradeOS_v3.3.zip,TradeOS/v33/README.md,# TradeOS 3.3 • Confirmation study
+46e254760ffe5bb2faed9390a250f81af1cd21801b5d922ce324751ab77f3b65,TradeOS_v3.4.zip,TradeOS/v34/check.txt,same entries dynamic fixed -1493.4421103128661 -3554.7604542240724 320
+333f7f47d6d7a317e1c484a10e0892b284a4b39f68a94d28e3514871216b3b44,TradeOS_v3.4.zip,TradeOS/v34/README.md,# TradeOS v3.4 • Decision memo
+9d3b80df42de01e742a00e74624f173dc640f742094ea7c1d5218908af8307d5,TradeOS_v3.4.zip,TradeOS/v34/run.txt,29227 32504 0.21853081055188694 0.1804889091015389 0.1809374612466885
+403f1748d17e91b2272b145137383af315d2cb22c48136f0e13a12a5c487fc81,TradeOS_v3.5.zip,TradeOS/v35/check.txt,"Funding timestamps strictly prior. Baseline, ledger, overlap and halt checks passed."
+1804a4a0f4279734f50d8f2719dec9659aca2fa139f200e902c755a2fd7af63e,TradeOS_v3.5.zip,TradeOS/v35/README.md,# TradeOS 3.5 • BTC information study
+bfda27a5f093899eea4196e557e44e12d58dacab2bda34a95c187a67ccd13c98,TradeOS_v3.5.zip,TradeOS/v35/log.txt,"baseline {'model': 'baseline', 'mode': 'dynamic', 'n': 599, 'wins': 221, 'win_pct': np.float64(36.89482470784641), 'pf': np.float64(0.8724855233105835), 'ret_pct': np.float64(-14.934421103128662), 'dd"
+c3efdad8d8f9ec450dcfb7669573b5f2028d1ede16d1a1ec2bc048971c6a66dc,TradeOS_v4.2.zip,TradeOS/v41/SIZING.md,# TradeOS 4.2 | Offline sizing experiment
+430e6da1c05d9b6f0ac71c7e2b0958a1753b257ca242e7f498cddab7984255f2,TradeOS_v4.2.zip,TradeOS/v41/sizing_checks.txt,day  cost period   policy   equity  return_pct  dd_pct    fees  mean_gross_pct
+b4a9db8f5e59c7816d15197cef8c6750195ccad84a29c08f03e2569572d91ed4,TradeOS_v4.zip,TradeOS/v4/README.md,# TradeOS 4.0 • Offline decision study
+67ec6f1067e3c093fb13f1bac1546ff8516ac780896bbb05dda08aa9a0fa5893,TradeOS_v4.zip,TradeOS/v4/check.txt,size          sum
+bb319e548105782a89a94921d77b64df425ea2f70ccafb9c10451eb4dc52f480,TradeOS_v4.zip,TradeOS/v4/log.txt,mode   n  wins   win_pct       pf    ret_pct    dd_pct  net_ex_top3

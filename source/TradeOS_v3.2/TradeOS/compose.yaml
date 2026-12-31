@@ -1,0 +1,14 @@
+services:
+  replay:
+    build: .
+    ports: ["127.0.0.1:8000:8000"]
+    volumes: ["research:/app/state","monitor:/app/monitor:ro"]
+  monitor:
+    build: .
+    profiles: ["monitor"]
+    command: ["python", "-m", "tradeos.monitor"]
+    restart: unless-stopped
+    volumes: ["monitor:/app/monitor"]
+volumes:
+  research:
+  monitor:

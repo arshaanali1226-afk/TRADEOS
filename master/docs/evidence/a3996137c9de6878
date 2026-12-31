@@ -1,0 +1,11 @@
+test_bad_data (test_engine.TestEngine.test_bad_data) ... ok
+test_cash_and_limit (test_engine.TestEngine.test_cash_and_limit) ... ok
+test_costs (test_engine.TestEngine.test_costs) ... ok
+test_kill_switch (test_engine.TestEngine.test_kill_switch) ... ok
+test_next_bar (test_engine.TestEngine.test_next_bar) ... ok
+test_prefix_invariance (test_engine.TestEngine.test_prefix_invariance) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.113s
+
+OK

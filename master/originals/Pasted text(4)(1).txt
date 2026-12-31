@@ -1,0 +1,489 @@
+0:000 secondsI have been trading and investing since 2006.
+0:044 secondsIt's been a while and I've done all sorts of things in the market be it swing trading, intraday trading, investing, even mutual fund SIPs. But
+0:1313 secondsthere's one thing that I've always wished I could do and that is algo trading. Although I understand what an
+0:2020 secondsalgo is, I was never able to implement it on my own due to my inability to code. for anyone to develop an algo. To
+0:2828 secondshelp me understand how I can develop my very first algo, I have my colleague Akshai here and he has promised me that
+0:3636 secondshe will teach me how to develop my very first algo using AI and of course using the APIs offered by your broker. So if
+0:4444 secondsyou're like me wanting to learn how to develop an algo without knowing how to code, then go ahead, grab a cup of coffee, get your notebook and pen and we'll get started.
+0:5656 secondsAll right, Akshai. Uh, so let's get started. Uh, but before we deep dive, tell me what is an ALGO?
+Chapter 2: What is an algo?
+1:051 minute, 5 secondsSo, Karthik, an ALGO is basically a set of instructions, uh, trading instructions where you give it an input, which could be your data that you get
+1:121 minute, 12 secondsfrom your broker and you get an output as a signal or you could automate it and it also places an order for you.
+1:181 minute, 18 secondsOkay. Uh so depending on your use case an algo could be a fully automated algo or a semi-automated algo where you the
+1:261 minute, 26 secondstrading is in basically in your control and you make a decision on the signal that you get.
+1:301 minute, 30 secondsCan you very quickly give me an example of what an algo could be in terms of instructions. An algo can be something
+1:381 minute, 38 secondsas simple as uh say buying like 200 shares of Infosys if it if it uh if there's a moving average crossover
+1:451 minute, 45 secondshappening or and even an RSI if there is an overbought and oversold level. Uh you could go long and short on any
+1:531 minute, 53 secondsparticular stock. So, not only can you take a decision on one stock, you could also use it to probably scan multiple stocks at the same time. And uh yeah,
+2:012 minutes, 1 secondand basically refine your trading based on your correct me if I'm wrong. So, let's say I define my algo right now.
+2:092 minutes, 9 secondsI want to buy 100 shares of Reliance whenever HDFC moves above its 200 day moving average for whatever reason.
+2:182 minutes, 18 secondsOkay, that does that qualify as an algo? That is also technically possible [clears throat] if you have your rule set written in such a way that you know
+2:262 minutes, 26 secondsHDFC has to cross a particular level and you buy Reliance for that.
+2:292 minutes, 29 secondsOkay. Because you said it's a bunch of instructions. It can it could be as wacky as this.
+2:342 minutes, 34 secondsBut technically this is an algo also, right?
+2:362 minutes, 36 secondsYes. Technically this would be an algo as well. So it just needs a set of instructions. Okay.
+2:412 minutes, 41 secondsUh and if those instructions are met, if the rule set are met, it has a decision then to either go long or short on whatever decision you have made.
+2:482 minutes, 48 secondsOkay. All right. AI. Now before we move ahead, I want you to reassure me once again that I don't have to know how to
+2:562 minutes, 56 secondswrite a single line of code and yet build my first algo. Uh is that a definitive yes or a no?
+3:023 minutes, 2 secondsSo I give a 100% promise that neither you nor I will be writing a single line of code. Okay.
+3:083 minutes, 8 secondsUh we would orchestrate the entire algo using uh uh AI coding assistant that we'll be [clears throat] installing.
+Chapter 3: Semi-automated vs fully automated algos
+3:153 minutes, 15 secondsAkshai. Now before we deep dive you also mentioned that there is something called as a semi-automated and fully automated
+3:223 minutes, 22 secondsalgo. Now quickly can you please explain to me what do you mean by this and also tell me what is it that we are going to build today?
+3:303 minutes, 30 secondsUh so an algo is basically your set of instructions that could give you a signal based on those instructions being met. Now in an automated algo uh the
+3:393 minutes, 39 secondssignals will be acted upon by the algo itself and to place the order but in a semi-automated uh case you would get the signals displayed to you as an alert and
+3:473 minutes, 47 secondsyou would have to log into a trading terminal and then place the order manually yourself.
+3:523 minutes, 52 secondsAll right. So basically in a semi-automated uh algo the end decision is upon me. Yes.
+3:583 minutes, 58 secondsSo I the algo can suggest a signal but whether to take that signal and place the order the decision making is left to me.
+4:054 minutes, 5 secondsYes. Whereas in a fully automated system, the algo takes that decision on on its own. Yeah. Right. Yeah.
+4:124 minutes, 12 secondsSuper. And what are we going to build today?
+4:154 minutes, 15 secondsUh so we would uh since we are doing this for the first time, I would suggest we start with a simple semi-automated system where
+4:224 minutes, 22 secondsuh we work on a daily time frame and generate a list of signals on list of stocks that are showing the signals for your trading idea. By the way, if you
+4:314 minutes, 31 secondsguys want us to demonstrate how you can generate a fully automated algo, then please do comment and maybe we can consider doing a separate video for
+4:394 minutes, 39 secondsthat. Okay, Aai, now that you've given me some sense of what an algo is and how we are going to develop our first algo,
+Chapter 4: The trading idea: 6-day & 30-day SMA crossover
+4:464 minutes, 46 secondsuh can I define the algo that we want to develop and it's a fairly simple one.
+4:524 minutes, 52 secondsThe idea is to scan all the top 100 stocks of Nifty, basically the Nifty 100, and generate a signal, bullish or a
+5:005 minutesbearish signal, whenever the 6-day simple moving average crosses over a 30-day simple moving average. Right? And
+5:085 minutes, 8 secondswhen a signal is generated, I want the ALGO to list the signal in terms of its recency. Meaning if a signal if the
+5:175 minutes, 17 secondscrossover has happened yesterday in a particular stock I want the algo to give it the highest weightage as opposed to a signal that has happened
+5:265 minutes, 26 secondslet's say 2 weeks ago right so basically the most recent signal the algo assigns
+5:335 minutes, 33 secondsa higher weight so a this is the algo I have in mind can this be codified and we can put this in a form of algo and not
+5:415 minutes, 41 secondsjust that I know we are using an AI tool Can we also do it in such a way that the entire algo is visually represented in a nice UI?
+5:525 minutes, 52 secondsYeah. So that is actually a perfectly good example of uh first AL uh trading idea as well as how to visualize uh this trading idea in particular.
+6:016 minutes, 1 secondUh so yeah we can do it and I think we can get started with the process.
+6:056 minutes, 5 secondsCool. So I'm fairly excited. Aai uh you please tell me what is the very first step that I need to take.
+Chapter 5: Setting up the AI agent & prerequisites
+6:126 minutes, 12 secondsYeah. Uh so for the very first step we will install uh uh codeex which is CHGP's very own coding agent and we'll showcase its uh strengths in the sense
+6:206 minutes, 20 secondsthat we would use it to install all the other tools that we need uh to build this algo. Yeah. So everything end to end would be done by the coding agent
+6:286 minutes, 28 secondsand we would uh in natural language uh prompt it to build our algo.
+6:346 minutes, 34 secondsAll right. So as step number one we are installing codeex right?
+6:376 minutes, 37 secondsYeah. Yeah. So let's start with installing uh codeex. Uh since it's a chatg product, we could just uh type chatgpt and codex on Google search and
+6:466 minutes, 46 secondsthe first link is where we would have our download for our codeex. Yeah. So let's install it for Windows. Codex is also available for Mac OS as well. So
+6:556 minutes, 55 secondssince I'm using a Windows system, I'm just going to install it for Windows for now. Uh I'll run the Codex installer as well.
+7:047 minutes, 4 secondsAnd the installation should just take a couple of minutes.
+7:107 minutes, 10 secondsNow that we have Codex Karthik, I'll just open it and launch the app. A I'm looking at Codex for the very first time and to me it looks very similar to Chad GPT's uh user interface.
+7:217 minutes, 21 secondsYeah, Karthik. So Codeex is basically a tool by the same uh company. Uh essentially it sits on your system and
+7:307 minutes, 30 secondsis able to interact and build files uh on your system directly. So it is a far more powerful tool than the chat GPD that we use on the browser.
+7:397 minutes, 39 secondsSo Akai now that we've got codeex uh you've helped me understand the difference between what codeex is and chat GPT is uh so what is the next step?
+7:507 minutes, 50 secondsWhat should what should we do?
+7:527 minutes, 52 secondsYeah. So with regards to building a semi-automated algo dashboard uh we have two prerequisites that we uh need to install. Uh the first tool that we'd
+8:008 minuteslike to install is Python which is the programming language on which you would write our rule set on.
+8:068 minutes, 6 secondsUh the second tool that we'd like to install would be NodeJS. Okay.
+8:108 minutes, 10 secondsThat would wrap around the algo and help visualize it in a cleaner and a more beautiful UI.
+8:168 minutes, 16 secondsOkay. So basically Python is our main programming language. Yeah.
+8:218 minutes, 21 secondsBut just to clarify, we are not going to write a single line of code.
+8:258 minutes, 25 secondsYeah. And uh Codex is going to do that for us. And we also have need this other tool called NodeJS to wrap a UI around whatever we are developing.
+8:358 minutes, 35 secondsYes, that's exactly it.
+8:368 minutes, 36 secondsOkay, cool. Okay. So, how do we go about installing these uh utilities or tools?
+8:428 minutes, 42 secondsYeah. So, let's use codeex itself to install everything that is required.
+8:478 minutes, 47 secondsIt's a very simple prompt. It's like prompting how you would prompt in chart GPT. It's the same prompt that you would uh type here as well. Okay.
+8:548 minutes, 54 secondsSo, let's start with Python first. So, a very simple prompt. Okay.
+9:029 minutes, 2 seconds[clears throat]
+9:029 minutes, 2 secondsA your prompt is can you install Python and add it to path? Yeah.
+9:089 minutes, 8 secondsWhat is this path and how would a non-programmer even know that this should be a specific instruction? So
+9:169 minutes, 16 secondsessentially adding it to path helps uh the operating system know that Python is available uh throughout the operating
+9:249 minutes, 24 secondssystem. So any Python files we create uh if you were to open it it would open as a Python file and not as a text file.
+9:319 minutes, 31 secondsOkay. So for ease just add it to the path. Yeah. Right. Okay. Yeah. Okay. Uh yeah. So as you can see is launching.
+9:409 minutes, 40 secondsit has found the uh the installer itself and it has launched it by itself.
+9:469 minutes, 46 secondsOkay. So again it was a simple prompt that codeex is now taking over the system and doing I know I'm jumping ahead but when you
+9:549 minutes, 54 secondssaid [clears throat] you need another utility called NodeJS is it going to be a similar path uh similar prompt wherein you say can you
+10:0210 minutes, 2 secondsinstall NodeJS and add it to the path or or is it a different uh prompt here it would just be can you install NodeJS
+10:1010 minutes, 10 secondsokay so no need of path no no need of path here Codex has finished installing Python let's go to the second utility ility which is
+10:1710 minutes, 17 secondsNodeJS. So the same prompt again can install Node.
+10:3610 minutes, 36 secondsOkay. So I see NodeJS is also being installed by Codeex. Uh as a quick summary so far we've first downloaded
+10:4310 minutes, 43 secondsCodeex from Chad GPT. Then we asked Codex to download Python. And then after
+10:5010 minutes, 50 secondsPython was installed, uh we asked Codeex to install NodeJS. Yes.
+10:5510 minutes, 55 secondsRight. Uh just for my uh understanding, this need not be in the same order. I can install NodeJS first and then do Python. Right.
+11:0311 minutes, 3 secondsSo there is no uh you know particular order for this. Uh so with this have we got all the prerequisites ready?
+11:1311 minutes, 13 secondsYeah. So we mostly have all the prerequisite that we need. Uh we have a little bit that we would also need to install which is uh your broker API.
+11:2111 minutes, 21 secondsOkay.
+11:2111 minutes, 21 secondsUh so depending on which broker API you use, you could install the module for that API. Since we are using Zeroda Skite Connect here, okay,
+11:2811 minutes, 28 secondsuh we would go ahead and prompt Codeex to install Zeroda Skite Connect module for us.
+11:3311 minutes, 33 secondsOkay. Uh so this module that you're talking about Akai, uh is it again in the form of a prompt that we need to install?
+11:4011 minutes, 40 secondsYeah. So this module is for Python. Uh so very similar to how we installed Python and NodeJS, we can just prompt Codeex to install this module for us for Python.
+11:4911 minutes, 49 secondsOkay. So I'll just go ahead and type that.
+11:5611 minutes, 56 secondsA I see your prompt as can you install Kite Connect SDK for Python? Yeah.
+12:0212 minutes, 2 secondsUh I'm curious to know would codex know what kite connect is? Will it have the entire context uh for this particular installation?
+12:1112 minutes, 11 secondsYeah. So in this case since kite connect is a specific mod module uh built by zeroda itself uh codeex has context of
+12:1912 minutes, 19 secondswhat kite connect is uh and in this case is very easily able to install it by just this simple prompt. Yeah. Uh so yeah as you can see codex has installed kite connect python SDK.
+12:3012 minutes, 30 secondsOkay. So now we have codeex we have python we have nodejs and we've also installed something called as kite connect python SDK.
+12:3812 minutes, 38 secondsYeah. uh we've still not yet developed our algo. What is the next step?
+Chapter 6: Setting up Zerodha's Algo Application
+12:4312 minutes, 43 secondsYeah. So uh now that we have installed kite connect successfully uh the next step is to uh create an application on zeroda's kite developer portal.
+12:5212 minutes, 52 secondsOkay.
+12:5212 minutes, 52 secondsUh the application is something that zeroda would recognize and would then basically we create a connection between both.
+13:0013 minutesOkay. and we receive an incoming stream of data and also if we have to post requests for order placement or any
+13:0713 minutes, 7 secondsother requests that we have uh we could do using this application. So Ashai the way I understand this is so on one side
+13:1413 minutes, 14 secondsyou've instructed codeex to install Python install NodeJS and also install
+13:2113 minutes, 21 secondsthe kite connect Python SDK so you've set up some sort of uh infrastructure there on the other side you spoke about
+13:3013 minutes, 30 secondsuh setting up an application within the Zeroda environment right so I'm guessing once this application is set up you're going to
+13:3813 minutes, 38 secondslink the two and start developing ing the algo is my thinking correct?
+13:4213 minutes, 42 secondsUh your so your thinking is called Karthik. Uh we just have to create an account on Zeroda Skype developer portal. Okay.
+13:5013 minutes, 50 secondsUh post which we'll be creating an application within it. Okay.
+13:5313 minutes, 53 secondsThis application is what zeroda would recognize and uh there would be a stream of messages that would be sent back and forth between zeroda and this algo that you'll be creating.
+14:0214 minutes, 2 secondsOkay. Uh and this application is the algo that we would be creating, right? Yes. The application is the algo.
+14:0814 minutes, 8 secondsOkay. All right. But uh that sounds exciting Akai. Although I've been using Zerodha for such a long time, I have never really logged into this
+14:1614 minutes, 16 secondsdeveloper account. Although I keep hearing developer account uh every now and then in the office. So yeah, so a
+14:2414 minutes, 24 secondslittle embarrassing but I I've never used it. So please please do show me how to set it up.
+14:2914 minutes, 29 secondsYeah, Karthik. So let's navigate to the Kite developer account. Okay.
+14:3214 minutes, 32 secondsSo as you can see here, since I already have an account, uh it's already prefilled my information. But uh if you are creating an account for the first time,
+14:4014 minutes, 40 secondsI'm guessing it's a simple signup uh page. Exactly. Okay.
+14:4414 minutes, 44 secondsUh so for the first time, we could avoid the IP white list since it's not starred as well. Okay.
+14:5014 minutes, 50 secondsWe can avoid this section and fill the rest of the sections here.
+14:5414 minutes, 54 secondsOkay. Because I don't know what IP whitelist means. Uh uh as you may have realized, I'm a complete tech idiot. So So I don't know
+15:0315 minutes, 3 secondswhat IP whitelist is. But you're saying I can ignore this for now. Yeah, you can ignore this for now and towards the end we'll probably discuss what the IP whitelisting bit is.
+15:1115 minutes, 11 secondsOkay, go ahead.
+15:1215 minutes, 12 secondsSo yeah, uh after logging into our developer account, this is how the page looks. Okay, so you have a tab for your apps,
+15:1815 minutes, 18 secondsbilling, a profile, forum, uh where uh there are discussions happening regarding APIs. Okay.
+15:2515 minutes, 25 secondsUh for now, let's start with creating our app first. Okay. So let's create an app. Okay.
+15:3015 minutes, 30 secondsUh so we see a couple of types here. For now, we can ignore personal and publisher.
+15:3415 minutes, 34 secondsOkay. Since our algo requires historical data, we would have to go with the connect type. So connect requires 500 credits which is equivalent to 500
+15:4215 minutes, 42 secondsrupees and this gives us access uh to historical data as well as live market data. Okay.
+15:4815 minutes, 48 secondsUh this is charged per month. So that's 500 credits for 30 days.
+15:5315 minutes, 53 secondsSo this is 500 rupees uh equivalent to 500 rupees per month. Okay. This is so yeah a so basically what you're
+15:5915 minutes, 59 secondssaying is we need to use connect because uh it has access to historical data which is exactly what we need for this particular algo.
+16:0916 minutes, 9 secondsYeah because we are scanning uh the crossover for the nifty 100 stocks the 6 day simple moving average versus 30-day
+16:1716 minutes, 17 secondsmoving average and how back in history are we going back for this? Uh so for this pit for our current algo we are not going too far back in history. Okay.
+16:2716 minutes, 27 secondsUh but the available data that we have here can go scan as far back as the stock's inception. Okay.
+16:3416 minutes, 34 secondsSo um uh so it is going to give me all the historical data. Uh if I'm thinking right this will be particularly useful if I have to back test strategies.
+16:4516 minutes, 45 secondsYeah. So this would be particularly useful if you want to back test strategies at a larger time frame.
+16:5016 minutes, 50 secondsOkay. So let's start with an application name. Is there any name that you'd want to give for this algo?
+16:5616 minutes, 56 secondsI'll be super imaginative. I'll call it my first algo. All right, that works. So my first algo.
+17:0417 minutes, 4 secondsOkay.
+17:0517 minutes, 5 secondsUh and I'll add the Zeroda client ID. So this is your Zeroda's client ID that you have.
+17:1417 minutes, 14 secondsOkay. So I'll add that as well. Okay.
+17:1717 minutes, 17 secondsUm so now before Yeah. So now the next field that is required is the redirect URL.
+17:2217 minutes, 22 secondsOne one second. There is an app icon. Is it uh needed? An app icon is technically not needed.
+17:2917 minutes, 29 secondsIt's uh depending on whether you want to add an application icon as well. You could do it. Okay.
+17:3517 minutes, 35 secondsUh but for now we could ignore the app icon and also the postback URL. Okay.
+17:4017 minutes, 40 secondsUh the next field that we'd have to fill up here is the redirect URL. Okay. So the redirect URL is basically when you log to your application uh you would
+17:4917 minutes, 49 secondsneed a request token. Uh we would come to this in the authentication bit. Uh but for now all you need to know is that the redirect URL can be anything simple.
+17:5817 minutes, 58 secondsIt could be uh in our case we could also put google.com. Okay.
+18:0418 minutes, 4 secondsSo a very simple redirect URL. So I'll add that here. Okay. Uh and then a description for this algo.
+18:1018 minutes, 10 secondsSo maybe I can add your uh trading idea itself. So maybe u moving
+18:1818 minutes, 18 secondsaverage cross. So a very simple description here.
+18:2518 minutes, 25 secondsOkay. So redirect URL you've said google.com. So uh you will have to explain
+18:3218 minutes, 32 secondsmaybe at a later stage uh why this is needed and what what actually should go in there but we'll pick it up later. Okay.
+18:4018 minutes, 40 secondsUm all right. So so far it's pretty straightforward.
+18:4518 minutes, 45 secondsYeah. So let's go ahead and create our application.
+18:4918 minutes, 49 secondsUh you would have to enter the I understand prompt here.
+18:5518 minutes, 55 secondsOkay. And once you do, so it there is a prompt here saying insufficient balance. Okay.
+19:0119 minutes, 1 secondUh which is where we'd have to go to a billing account. Okay.
+19:0419 minutes, 4 secondsUh let's just go to our my apps and confirm. So you can see here your my first algo is created but the status says here as pending. Pending. Okay.
+19:1219 minutes, 12 secondsSo let's quickly go to the billing section and add 500 credit. So there are a couple of ways that you could add credits.
+19:1819 minutes, 18 secondsOkay. It's a straightforward payment. Uh exactly. So you have a straightforward payment uh section or you could directly
+19:2519 minutes, 25 secondslink it to your uh kite account that you already have and uh depending on whether you have 500 rupees available in that account or not.
+19:3219 minutes, 32 secondsOkay, you could directly add credits from there as well. Okay.
+19:3519 minutes, 35 secondsUh so for this example, I'll just use a payment gateway and add credits. Okay.
+19:4319 minutes, 43 secondsYeah. So as you can see, payment is successful. Our credits have been added here.
+19:4719 minutes, 47 secondsUh let's quickly go back to my apps. uh go to our first algo here and we can activate it right now. So I'll just click activate now.
+19:5519 minutes, 55 secondsOkay. And similarly I'll just put the I understand prompt.
+20:0320 minutes, 3 secondsOkay. Uh yeah.
+20:0820 minutes, 8 secondsSo yes, we have activated our first Algo application. Okay.
+20:1120 minutes, 11 secondsUh it tells us when it expires. So 30 days from now.
+20:1420 minutes, 14 secondsOkay. M [clears throat] and these are the app details here that we filled in earlier. Okay.
+Chapter 7: Understanding API key, API secret & access token
+20:2020 minutes, 20 secondsNow this is our application and our application has uh a couple of credentials that are unique only to this
+20:2820 minutes, 28 secondsapplication and these are credentials that technically you should not share with anyone else.
+20:3320 minutes, 33 secondsUh so on one side you've set up the uh codeex and python and nodejs infra. So that was let's look at it as part A.
+20:4120 minutes, 41 secondsPart B, you've come to the zeroda environment and you've set up a application.
+20:4620 minutes, 46 secondsYeah, you've we've called it my first algo.
+20:4920 minutes, 49 secondsUh after successfully creating it, uh we are looking at something called as an API key. And uh I know that there is something else called as API secret.
+21:0021 minutesYes, correct.
+21:0021 minutesRight. So is this uh is the API key and the API secret like my login ID and password uh
+21:1021 minutes, 10 secondsis that correct? Is my understanding correct?
+21:1221 minutes, 12 secondsYeah. So the API key and API secret basically allows Zerodha's ecosystem to recognize that this application is trying to connect to Zeroda's APIs.
+21:2221 minutes, 22 secondsOkay.
+21:2221 minutes, 22 secondsSo your API key is like your username and your API secret is like your password. Okay.
+21:2821 minutes, 28 secondsUh apart from these two credentials, you have one more credential that you will request from Zeroda itself and that is your session that that is called an
+21:3621 minutes, 36 secondsaccess token. So that access token keeps your session alive for 24 hours. Okay. Okay.
+21:4221 minutes, 42 secondsSo for now for just this process uh let's quickly save the API key since we don't want to keep coming back and forth on the developer account.
+21:5021 minutes, 50 secondsWe can save the API key and the API secret in a text file and save it in a folder which where we'll be working on. Okay.
+21:5721 minutes, 57 secondsSo I'll quickly create a new folder.
+22:0222 minutes, 2 secondsSo I'm creating a new folder. Is there a name that you'd want to call this folder? Uh let's call this folder my first algo itself. Again very imaginative.
+22:1322 minutes, 13 secondsYeah.
+22:1322 minutes, 13 secondsRight. So this folder is created on the desktop. Uh I'll just quickly open it.
+22:1822 minutes, 18 secondsUh the folder is completely empty right now. Okay.
+22:2122 minutes, 21 secondsUh what I'll do is I'll create a new text file and call it credentials.
+22:2922 minutes, 29 secondsYeah, since we are doing it at a beginner uh state. Okay.
+22:3222 minutes, 32 secondsWe'll save our credentials in a [clears throat] text file. Ideally a more robust way of saving it would be an env file where it's not technically visible
+22:4022 minutes, 40 secondsdirectly. Yeah. So let's save the credentials in the cred the text file.
+22:4522 minutes, 45 secondsSo [clears throat] our API key here and our API secret as well.
+23:0723 minutes, 7 secondsSo I'm saving both and I [clears throat] have saved them to this text file in the my algo folder my first algo folder.
+23:1423 minutes, 14 secondsYeah A just to reconfirm for a non-programmer like me the way I understand this is the API key and the
+23:2223 minutes, 22 secondsAPI secret uh is as sacred as your bank's user ID password. So utmost
+23:2923 minutes, 29 secondscaution has to be exercised while uh saving it on system and um uh and even sharing it with others right 100%. Yeah.
+23:3823 minutes, 38 secondsOkay.
+23:4023 minutes, 40 secondsSo now I've saved the API key and the API secret in our text file.
+23:4423 minutes, 44 secondsUh now we are good to start developing our algo.
+23:4623 minutes, 46 secondsSo for the first step what we do is we'd go back to codeex again. Okay.
+23:5123 minutes, 51 secondsUh in the same chat or you could create a new chat.
+23:5423 minutes, 54 secondsYou could give it the location of where your folder is. So I'll just copy the location here. Okay.
+24:0024 minutesAnd uh in again a simple prompt I'll ask can can can we start a fresh chat just to uh yes uh start from like a clean slate.
+24:1124 minutes, 11 secondsSure. Okay. So we could start a new chat directly.
+24:1424 minutes, 14 secondsSo in the same uh chat I could I'll just put a prompt saying can you
+24:2124 minutes, 21 secondsin this folder Yeah. So, I'm prompting Codex to now work in the folder that we just created.
+24:3624 minutes, 36 secondsOkay. [clears throat] All right. So, as you can see, Codex is
+24:4824 minutes, 48 secondsnow going to work in this folder. And it's also told us that it currently contains a credentials.ext.
+24:5424 minutes, 54 secondsOkay. Uh now for the final bit about of the application is uh our login for this application will have a separate URL.
+25:0225 minutes, 2 secondsOkay.
+25:0225 minutes, 2 secondsAnd that URL will remain constant throughout. Okay.
+Chapter 8: Generating your Algo's login URL
+25:0525 minutes, 5 secondsSo we would first ask codeex to generate that URL for us and and we'd go ahead and bookmark that URL for future use as well.
+25:1325 minutes, 13 secondsOkay.
+25:1325 minutes, 13 secondsSo a simple prompt here again. Can you give me the guide? Okay.
+25:2225 minutes, 22 secondsum based on yeah so I'm asking codeex to give me the login URL here
+25:3025 minutes, 30 secondsokay so is this step basically
+25:4225 minutes, 42 secondsuh asking codeex to connect to kite yes so this is a step that's basically asking codeex to connect to our
+25:4925 minutes, 49 secondsapplication the uh URL. So as you can see here uh much of the URL is the same.
+25:5725 minutes, 57 secondsThe only bit that will change across uh different applications is your API key here. Okay.
+26:0126 minutes, 1 secondSo this is the API key that was there for my application. Okay. So I'll just copy this URL.
+26:0826 minutes, 8 secondsI'll go back to my browser. Paste it here.
+26:1226 minutes, 12 secondsNow this URL you could bookmark since this URL doesn't change. Okay.
+26:1726 minutes, 17 secondsUh yeah. So you have to authorize the application.
+26:2226 minutes, 22 secondsYeah. So now that I've logged in, uh it has taken me to google.com.
+26:2826 minutes, 28 secondsUh now I'll probably explain the redirect URL. So the redirect URL of this application takes me to google.com.
+26:3526 minutes, 35 secondsAlong with that URL, there is certain extra information that is given here. Okay. As you can see, right?
+26:4126 minutes, 41 secondsUh the information that we require is the request token here.
+26:4426 minutes, 44 secondsOkay. Okay. Uh so the request token is this block of text here that is between the request token and the and that is there here.
+26:5326 minutes, 53 secondsOkay. Okay.
+26:5326 minutes, 53 secondsSo let's just quickly that is the request token that is there. Okay.
+26:5826 minutes, 58 secondsNow that we have reached this step we can now finally start building the algo. Okay.
+27:0227 minutes, 2 secondsUh but what are you going to do with that request token? Do we have to paste it in the credential file or No, no, no. We would not be pasting it in the credential file.
+27:1127 minutes, 11 secondsNow that we're building our UI uh in the UI itself, we'll add our login uh portal.
+27:1727 minutes, 17 secondsOkay. A so what we've done so far is we've built the uh infrastructure the railroads required to develop our first
+27:2627 minutes, 26 secondsalgo. All the things that we've done with codeex, all the things that we've done on the zeroda kite connect environment, they're all the basic uh
+27:3427 minutes, 34 secondsyou know background work but we've still not developed a single line of code or rather we've still not asked codeex to you know write a single
+27:4327 minutes, 43 secondsline of code uh and start developing the algo. Uh so have we reached that point or is there something more that needs to be done?
+27:5227 minutes, 52 secondsNo, we have reached that point now. We have done with everything that was required. uh we can start building our algo right now. Okay.
+Chapter 9: Building the algo with a natural-language prompt
+27:5827 minutes, 58 secondsSo let's go back to codeex and prompt it to start building our algo. Okay. So now we can start building our algo. Okay.
+28:0428 minutes, 4 secondsSo I already have a prompt to build the algo. Okay.
+28:0828 minutes, 8 secondsSo I'm just going to paste that here in chat and ask codeex to build the algo.
+28:1228 minutes, 12 secondsOkay. Now Akai, now before you hit enter and uh CEX starts doing its thing, uh please take me through this prompt line
+28:2128 minutes, 21 secondsby line. What is it uh that you've you're asking Codex to build? I'm guessing this is the uh the heart of the algo engine that we are building, right?
+28:3128 minutes, 31 secondsYes. Yes.
+28:3328 minutes, 33 secondsYeah. So, please uh take me through it line by line.
+28:3628 minutes, 36 secondsSo, the prompt is basically asking Codex to build a single Python file. Okay.
+28:4128 minutes, 41 secondsWhich would run which would be our algo that we'd run. Okay.
+28:4428 minutes, 44 secondsUh so, the first thing it would do is it would au authenticate using the API key and the API secret.
+28:4928 minutes, 49 secondsOkay. I will also be giving it the request token that we had from the URL earlier uh to get the access token.
+28:5628 minutes, 56 secondsUh post the authentication it would download the nifty 100 constituents. Okay.
+29:0129 minutes, 1 secondAnd get the instrument symbols from uh Zeroda's API uh for instruments. Okay.
+29:0729 minutes, 7 secondsUh post that the next line is that it fetches the daily historical data. It then calculates the SMA 6 and SMA 30 for
+29:1429 minutes, 14 secondsthe all the stocks that we are compiling. uh it would then detect a bullish and bearish crossover and then rank them by the most recent crossover dates.
+29:2329 minutes, 23 secondsOkay.
+29:2329 minutes, 23 secondsSo this is what it's doing at the background. It's output that it will have is it would rank the stocks. Okay.
+29:2929 minutes, 29 secondsIt would show us the symbol. Uh it would show the signal type the crossover date based on recency. Okay.
+29:3629 minutes, 36 secondsUh and the close price SMA 6 and SMA 30 as well.
+29:3929 minutes, 39 secondsYeah. So just to get my understanding correct you are essentially [clears throat] now
+29:4629 minutes, 46 secondsconnecting to the zeroda kite ecosystem uh and now I understand uh why you said we need kite connect because you're asking it to download historical data.
+29:5729 minutes, 57 secondsYeah.
+29:5729 minutes, 57 secondsSo on one hand it is fetching all the data then it's also doing the math required to identify the crossover.
+30:0530 minutes, 5 secondsYes.
+30:0530 minutes, 5 secondsRight. And you're also specifying a certain format in which you want the output in.
+30:1230 minutes, 12 secondsSo, so yeah. So, this is the meat of the algo, right? Yes.
+30:1630 minutes, 16 secondsOkay. So, yeah, super curious. Why don't you hit that enter button?
+30:2030 minutes, 20 secondsUh, so right before we hit it, I'll just give it the request token that is required. Okay.
+30:2530 minutes, 25 secondsSo, going back to the redirect URL that was there earlier, let's just copy the request token as well. Okay. And I'll copy this bit.
+30:3430 minutes, 34 secondslet codeex know that this is the request token. Okay.
+30:4230 minutes, 42 secondsAnd let's hit enter. Okay.
+30:4630 minutes, 46 secondsWhile Codex does whatever it's supposed to do, Ashai, uh what if I have a different algo in mind? What if the user has a different algo? Yeah.
+30:5430 minutes, 54 secondsUh it could be based on uh technical analysis, it could be based on uh I don't know standard deviations or
+31:0131 minutes, 1 secondwhatever. So how can they go about building an algo uh using whatever setup you've shown us?
+31:1031 minutes, 10 secondsYeah. So the the beauty of Python and along with Codex is that uh almost all of the technical indicators this
+31:1831 minutes, 18 secondsincludes even candlestick patterns uh and the entire vastness of the technical indicators everything is available as modules in Python. Okay.
+31:2631 minutes, 26 secondsUh and Codex is smart enough to have known what your context is. So if you give it if your idea requires
+31:3431 minutes, 34 secondscandlestick patterns, if your prompt involves candlestick patterns, it knows where which module to pull. Okay.
+31:4031 minutes, 40 secondsSo if the module isn't installed, it'll go ahead and install it. Okay.
+31:4431 minutes, 44 secondsUh but the entire vastness of technical analysis is possible using codeex and Python.
+31:4831 minutes, 48 secondsOkay. Now for example, let's say I have a different algo in mind.
+31:5231 minutes, 52 secondsUh I want to download the historical data of um of Niftyund stocks. I want to
+31:5931 minutes, 59 secondscalculate the returns of these stocks then based on the returns I want to plot the standard deviation
+32:0732 minutes, 7 secondsand I want to identify the return which is at let's say the third or third standard deviation plus three standard deviation short
+32:1632 minutes, 16 secondsthose and go long on the minus three standard deviations something as quantitative as this can also be codified and an algo
+32:2532 minutes, 25 secondscan be developed right yes it can very easily be developed In fact, all of this can be done in the same natural language that you're speaking if you were to prompt it in the same
+32:3332 minutes, 33 secondsway. Codex would be able to build it completely uh end to end.
+32:3832 minutes, 38 secondsSo technically this uh I I I remember reading this tweet somewhere.
+32:4432 minutes, 44 secondsThe most powerful language today, programming language today is English. Yeah.
+32:4832 minutes, 48 secondsRight. So as far as I can creatively express my algo in plain simple English natural language I should be able to develop any algo.
+32:5832 minutes, 58 secondsYes. In [clears throat] fact the more detailed you are in your uh in in our earlier prompt that we had uh not only did we tell it what to do we also gave it how the output should look.
+33:0833 minutes, 8 secondsSo the more detail you add to your prompt in what you want the algo to do uh the better it is.
+33:1333 minutes, 13 secondsOkay. So so far from whatever I've seen uh I think the uh the difficult part I I
+33:2133 minutes, 21 secondswouldn't even call it difficult but uh for most common people uh including uh like someone like me who
+33:2833 minutes, 28 secondshas zero tech idea I think the the confusing or the difficult part is to set up the initial
+33:3533 minutes, 35 secondsinfrastructure needed uh this is right from installing codeex python uh NodeJS and on the the side
+33:4433 minutes, 44 secondssetting up the entire kite uh you know kite connect ecosystem once the infrastructure is set I think the other things are fairly easy
+33:5333 minutes, 53 secondsto do right the the defining of the algo itself is fairly easy yes so once your infra is set up the rest of use the usage of API is actually
+34:0234 minutes, 2 secondsvery easy the API the documentation is already available everything is built around the ease [gasps] of usage okay
+Chapter 10: The first working algo is ready
+34:0934 minutes, 9 secondsyeah so as you can see here the the codeex has built the script here.
+34:1334 minutes, 13 secondsOkay, I'll quickly just open the script.
+34:1634 minutes, 16 secondsWait, so are you telling me this is my algo?
+34:1934 minutes, 19 secondsYeah. So, this file here is now your algo. Okay. So, it's an SMA scanner.
+34:2734 minutes, 27 secondsYeah. So, this is how your algo looks. Okay. It's a lot of lines.
+34:3234 minutes, 32 secondsThis is uh super scary to me. Uh you're just showing me lines and lines of code that C codeex
+34:4034 minutes, 40 secondshas beautifully written. I have I have zero technical idea to even verify whether this is correct or wrong
+34:4834 minutes, 48 secondsbut a to me while this is fancy this is not usable to me uh I can't I can't I'm
+34:5634 minutes, 56 secondsnot capable enough to figure out if these lines are correct code you know I can't do it so
+35:0435 minutes, 4 secondsu unless and until you put this in a nice UI this is I I can't use this. So, can we wrap up uh wrap around it a nice UI?
+35:1535 minutes, 15 secondsYeah. So, now that we have built this, we could build the same thing in a more useful.
+35:2235 minutes, 22 secondsWhy don't you close this? It is scaring me. Yes. So, I'll start by doing that.
+Chapter 11: Building a user-friendly dashboard/UI
+35:2635 minutes, 26 secondsSo, yeah, you don't have to see these scary lines of code. Uh let's wrap the entire algo in a nice good UI. Okay.
+35:3335 minutes, 33 secondsUh so, we'll break down the UI in three prompts and we'll slowly build the entire dashboard that we are going for.
+35:3935 minutes, 39 secondsOkay. Uh so let's start with the first prompt. Okay.
+35:4235 minutes, 42 secondsI already have the prompts uh pre-written. So I'll just paste them here.
+35:4935 minutes, 49 secondsYeah. So this is the prompt. Uh as you can see here in the prompt there are a couple of tools that we did not install uh initially.
+35:5735 minutes, 57 secondsOkay.
+35:5835 minutes, 58 secondsUm which is react and we uh in this case codeex would recognize that these tools are not available and it would install it by itself.
+36:0636 minutes, 6 secondsOne second. So uh so your prompt says build a React plus wheat front end. So
+36:1436 minutes, 14 secondsfor non-programmers like me, how would I even know that you need something like React and Wheat to build a UI
+36:2336 minutes, 23 secondsor now that you've said it, is it a good practice to always prompt saying that build a UI using React and Wheat? Oh
+36:3136 minutes, 31 secondsyeah. So the reason why I've chosen react and wheat is the front end looks really beautiful when you use uh JavaScript. Okay.
+36:3836 minutes, 38 secondsUh if you hadn't prompted Codeex uh to build it in using React and it would probably use a module from Python and do the same as well.
+36:4736 minutes, 47 secondsOkay.
+36:4736 minutes, 47 secondsUh just that the front end would not look as beautiful as it would with this.
+36:5136 minutes, 51 secondsOkay. Can I generalize it this way that whenever I'm trying to build a UI, I need to use React and Wheat to make it
+37:0037 minuteslook beautiful. Is it a fair generalization?
+37:0237 minutes, 2 secondsThat is a fair generalization to use React and V to make the front [snorts] end more beautiful and as we build this app you will
+37:1037 minutes, 10 secondsrealize how uh goodlooking the UI can be. Right. It better be good-looking.
+37:1437 minutes, 14 secondsYeah. [laughter]
+37:1637 minutes, 16 seconds[gasps]
+37:1637 minutes, 16 secondsOkay.
+37:1637 minutes, 16 secondsSo yeah so the front end which is the UI bit is using react and we okay and for the back end we are using Python
+37:2337 minutes, 23 secondsitself. Uh particularly a module called fast API. Again, uh since fast API wasn't installed at the start, uh Codex
+37:3037 minutes, 30 secondswill recognize the lack of this module and install it by itself.
+37:3337 minutes, 33 secondsYeah, by the way, for all the people watching this, all the prompts we've used, we will put it up in the description. So, it's it will be easily
+37:4237 minutes, 42 secondsavailable for you all. So, don't get stressed uh you know about not seeing the prompt fully clearly at this point.
+37:5037 minutes, 50 secondsYou can always check on the description.
+37:5237 minutes, 52 secondsWhy don't you hit that enter button and let's see what happens. Uh sure Karthik a so typically how long does it take CEX to build a nice UI?
+38:0338 minutes, 3 secondsUm so depending on your tasks it could take uh a simple prawn could take a couple of seconds. Okay.
+38:0938 minutes, 9 secondsUh but if you're trying to build something large and has multiple moving parts then it could take uh anywhere from a couple of minutes to probably 10 plus minutes as well.
+Chapter 12: Cost of Kite Connect & Codex
+38:1938 minutes, 19 secondswhile this does whatever it's doing to I just wanted to touch upon the cost.
+38:2638 minutes, 26 secondsSo firstly we spent 500 rupees for against 500 credits for kite connect. So that's on the uh API side of things.
+38:3538 minutes, 35 secondsYes.
+38:3638 minutes, 36 secondsUh are you using I should have asked this before but are you using a free version or a paid version of Codex here?
+38:4238 minutes, 42 secondsSo Codex is available both to the free users and to the paid user.
+38:4638 minutes, 46 secondsOkay. The version I'm using here is the paid version. Okay.
+38:4938 minutes, 49 secondsUh so this is uh a pro version that I'm using. Okay.
+38:5338 minutes, 53 secondsUh but in the free version also you could use uh since uh codeex functions on the basis of credits which basically get replenished every week.
+39:0439 minutes, 4 secondsOkay.
+39:0439 minutes, 4 secondsUh so on the basis of your usage if you're using it for something very heavy. Okay.
+39:0839 minutes, 8 secondsUh like building a UI as well, it would take a certain amount of credits. So if you do run out of credits, you'll probably have to wait for a particular duration for the credits to get replenished.
+39:1839 minutes, 18 secondsOkay. So basically uh it makes sense to have a pro version of whichever LLM you're using, right?
+39:2439 minutes, 24 secondsYeah. In if your use case is going to be to build an algo and continuously develop on it. My suggestion is to have a paid version.
+39:3339 minutes, 33 secondsOkay. As it helps in that.
+39:3539 minutes, 35 secondsOkay. So also while we are doing this using codeex I think uh people can use any LLM be it anthropic be it
+39:4439 minutes, 44 secondsgemini or uh whatever else right so it's not it's it is basically LLM agnostic yeah this is completely LLM agnostic you
+39:5239 minutes, 52 secondscould use cloud work as well cloud code as well uh or any other LLM that you that you prefer to build the same
+40:0040 minutesokay but regardless of which LLM you use the framework is going to be the same.
+40:0540 minutes, 5 secondsSo you first install the prerequisites on one side and then do whatever is needed on the kite connect side and then start prompting it uh by by using natural language.
+40:1740 minutes, 17 secondsYeah, that is okay.
+Chapter 13: Launching the finished dashboard
+40:1840 minutes, 18 secondsYeah, Karthik. So I think Codex has finished uh building our uh UI. Okay.
+40:2340 minutes, 23 secondsSo let's quickly launch it and see. So it says the app is running locally now at front end here.
+40:2940 minutes, 29 secondsSo I'll just copy this link and go to my browser and paste it. Okay.
+40:3740 minutes, 37 secondsSo, yeah, as you can see, it has built a login page with the API key, API secret, and request token here. Okay.
+40:4540 minutes, 45 secondsLet's quickly fill those forms in and see how what happens post the login. Okay.
+40:5040 minutes, 50 secondsUm, so I'll just go back to my credentials that I had saved.
+40:5840 minutes, 58 secondsYeah. So, I filled the API key and the API secret.
+41:0041 minutesOkay. Uh the request token has a shelf life of a couple of minutes. Okay.
+41:0541 minutes, 5 secondsUh so you have to use it in that time frame. So since we had our request token called a long while back, we'll call it again.
+41:1341 minutes, 13 secondsOkay. So I'll just log in again.
+41:1941 minutes, 19 secondsSo you're logging into the developer account.
+41:2241 minutes, 22 secondsYes, I'm logging into my application uh which has my API key here.
+41:2641 minutes, 26 secondsYeah. Basically your application is in the developer account here. So I'll just log in.
+41:3841 minutes, 38 secondsYeah. So it's again redirected us back to google.com.
+41:4241 minutes, 42 secondsUh but the request token is here. So I'll just copy the request token. So everything between the request token and the and here.
+41:4941 minutes, 49 secondsYeah, I remember that. Copy that. Okay.
+41:5341 minutes, 53 secondsUm go back to our dashboard that is here and paste it here. Now let's see what happens when you click login.
+42:0242 minutes, 2 secondsSo as you can see [clears throat] uh we have logged in uh it has it in the prompt here that we had shared earlier.
+42:1042 minutes, 10 secondsOkay.
+42:1142 minutes, 11 secondsWe had asked it to create a dashboard which wherein after login it creates a user tab for us
+42:1842 minutes, 18 secondsand then it calls the API for our user profile.
+42:2042 minutes, 20 secondsOkay. So it calls the username, user ID, the products that are there and the exchanges that are available for this account.
+42:2842 minutes, 28 secondsSo since this is my account, uh the details that it's showing here are my username, my user ID, the products that I have available and
+42:3642 minutes, 36 secondsalso the exchanges that I have available for me to trade on.
+42:3942 minutes, 39 secondsOkay. But show me the signals, the bullish and the bearish signals. That's what we are working towards, right?
+42:4542 minutes, 45 secondsYes. Yes. So we'll reach there. So this was the first prom that has built this and now we know that the APIs are running. Yeah. So now let's go ahead and
+42:5242 minutes, 52 secondsadd a signals tab which will show us the signals that I've generated for your trading idea that you came up with. Okay.
+42:5942 minutes, 59 secondsSo I already have a prompt ready for it.
+43:0243 minutes, 2 secondsI'll just share that with Codex and it should be able to build it. Okay. Uh can we go through this once?
+43:1143 minutes, 11 secondsYes. add a signals tab to the existing zeroda dashboard which basically is what you've built just now using codeex
+43:1943 minutes, 19 seconds[clears throat]
+43:1943 minutes, 19 secondsand um and basically the other bits is uh is to do the math right
+43:2643 minutes, 26 secondsyeah is to do the math so the first part is to fetch the symbols that is the 100 symbols uh then to get the historical candles
+43:3543 minutes, 35 secondsfor it then calculate the SMA 6 and the SMA 30 uh the next part is it detects the bullish and bearish crossovers and then it ranks the stocks.
+43:4443 minutes, 44 secondsThis was done earlier for the Python file.
+43:4643 minutes, 46 secondsPython. Yeah, a very similar prompt for this UI.
+43:4943 minutes, 49 secondsJust that we are now mentioning that the UI it has to be built for a UI and not for a Python file. Okay. Okay.
+43:5543 minutes, 55 secondsSo now I'll just run this prompt as well.
+44:1044 minutes, 10 secondsUh so yeah, it looks like Codex has finished working through this prompt as well.
+44:1544 minutes, 15 secondsOkay, let's check the signals it's generated.
+44:1744 minutes, 17 secondsLet's go back to the UI. Um it's added a signals tab here to the side. Let's go there.
+44:2444 minutes, 24 secondsSo yeah, it has built a short SMA, long SMA, loop back D, and also max is 100. Okay.
+44:3144 minutes, 31 secondsSo, let's just see what happens when I click the button here.
+Chapter 14: Algo generates the SMA crossover signals
+44:3544 minutes, 35 secondsSo, yeah, Karthik, you can see it has generated signals here. Okay.
+44:3944 minutes, 39 secondsIt has ranked it by the crossover date as well. Okay.
+44:4244 minutes, 42 secondsSo, this is the most recent date uh to the last date that is available.
+44:4744 minutes, 47 secondsSo, it's ranked it by the recency as well.
+44:5044 minutes, 50 secondsOkay. A So, the ALGO has generated a bunch of signals.
+Chapter 15: Verifying a signal on the Kite chart
+44:5744 minutes, 57 secondsCan we physically verify the validity of any of the signals? Maybe we can pick Asian paints.
+45:0445 minutes, 4 secondsUh it's supposed to be a bearish signal as of today, 30th of uh June. Can we check it on the kite chart?
+45:1245 minutes, 12 secondsYeah. So, let's just navigate to our kite portal. Okay.
+45:1645 minutes, 16 secondsUh I'll just go to Asian PES.
+45:2245 minutes, 22 secondsSo, this is Asian PES on a daily time frame.
+45:2545 minutes, 25 secondsOkay. I'll just add a moving average crossover indicator. So, I'll go for a moving average double. Okay.
+45:3345 minutes, 33 secondsAnd then let's change the the settings settings. Yes.
+45:4145 minutes, 41 secondsI'll make this a six and 30. Okay.
+45:4945 minutes, 49 secondsYes. So, as you can see there is a crossover.
+45:5245 minutes, 52 secondsIt has Yeah, it has got a crossover. So basically all we have to do is now that we've built the algo and put a nice UI
+46:0046 minutesaround it, I just have to run this on a daily basis and it's going to scan and tell me where the signals are
+Chapter 16: Why this is a semi-automated algo
+46:0946 minutes, 9 secondsgenerated. Yeah, and this is exactly what you mean by semi-automated because based on the signal here, I still have to go back to Kite or
+46:1846 minutes, 18 secondswhatever my whoever my broker is and place an order to buy or sell, right?
+46:2446 minutes, 24 secondsSo, if the [clears throat] algo was automatically placing the order bases the signal, that would have been a full-fledged uh fully automated algo.
+46:3446 minutes, 34 secondsYeah.
+46:3546 minutes, 35 secondsRight. So, uh so actually this is uh super interesting.
+46:3946 minutes, 39 secondsUm what else should I know at this point?
+46:4346 minutes, 43 secondsThis session we have built a signal which is an SMA crossover.
+46:4646 minutes, 46 secondsOkay, you could apply this to any of your particular trading uh idea. So you could you could also try volume breakouts, range breakouts.
+46:5546 minutes, 55 secondsOkay, any idea you basically have you could do it across uh not just on a daily time frame, you could also scan it across intraday time frames as well.
+47:0447 minutes, 4 secondsOkay, so there you get the signals uh coming in while the market is open. Okay.
+47:0947 minutes, 9 secondsSo for traders who are intraday traders could also benefit from using APIs as well.
+47:1447 minutes, 14 secondsOkay. Uh and I'm guessing it doesn't matter what the underlying asset is it I can pretty much use the same thing across commodities as well.
+47:2247 minutes, 22 secondsYes. So like [clears throat] I had showed initially in my user tab if commodities is enabled for you. Okay.
+47:2847 minutes, 28 secondsUh you could do this across commodities as well. You could do this across BC as well. So you have your NSE BC MCX.
+47:3547 minutes, 35 secondsYeah. A this was very interesting.
+47:3847 minutes, 38 secondsNow let me quickly summarize. I know I've done it several times throughout the video but um but I would like that
+47:4447 minutes, 44 secondsuh summary at every uh logical uh you know points. So basically I've used
+47:5247 minutes, 52 secondscodeex it could be any LLM that I can use and the as a first step or as a part a I
+48:0048 minutesI set up the infrastructure needed to build my algo uh which was to install Python which was
+48:0848 minutes, 8 secondsto install NodeJS and then as part B I connected uh I set up my kite connect API
+48:1548 minutes, 15 secondsensured both of them are linked uh and then started uh coding my algo using codeex uh through a prompt.
+48:2548 minutes, 25 secondsYeah.
+48:2548 minutes, 25 secondsUh but of course the the scary Python lines I didn't want to deal with. So I asked uh Codex to build a beautiful uh
+48:3548 minutes, 35 secondsUI, right? Uh and you said you promised me it would build a nice beautiful UI which it has. Uh I can I
+48:4348 minutes, 43 secondscan beautify this further. I think it all depends on the users's creativity, right? And now that this algo is done,
+48:5148 minutes, 51 secondsall I have to do is run this algo on a daily basis and my uh and I'll get my signals to uh track. Right.
+48:5948 minutes, 59 secondsYeah. And and pretty much any trading idea that you have can be developed as an algo using natural language.
+49:0849 minutes, 8 secondsYeah.
+49:0949 minutes, 9 secondsYeah. And I think I [clears throat] find this idea super powerful because if because it enables non-programmers like me to actually aspire to build algos.
+49:2049 minutes, 20 secondsYeah. Yeah. So any closing thoughts?
+49:2349 minutes, 23 secondsNo, I mean uh it all it took was a natural language prompt to build something so unique. Yeah. And in particular to your trading style.
+49:3249 minutes, 32 secondsYeah.
+49:3349 minutes, 33 secondsYeah. It's I mean we have come a long way from the angoo journey from from having to have done all that manually by yourself
+49:4149 minutes, 41 secondsgoing through the whole entire not only did you have to be a trader earlier you had to be a programmer as well. Yeah.
+49:4649 minutes, 46 secondsNow you just need to have the idea and orchestrate the entire algo using codeex. So yeah absolutely this is fantastic. I
+49:5549 minutes, 55 secondshope you found this video useful. Uh for me personally there was a lot of learning. I hope you guys also uh learned something new through this
+50:0450 minutes, 4 secondsvideo. Uh if you want us to make more videos on ALGO, please do let us know comment and we will read your comments
+50:1350 minutes, 13 secondsand take your feedback into consideration. Also, we are doing physical events on uh helping people
+50:1950 minutes, 19 secondsunderstand how to develop ALGOS. uh please do keep a track of all the physical events uh that we are posting
+50:2650 minutes, 26 secondson our social media and if it's happening in your city please do register and attend these events. Uh hopefully we get to see you offline. By
+50:3650 minutes, 36 secondsthe way, we also have a Hindi and a Canada varsity channel. Please do subscribe uh and check out those channels if you prefer learning in your
+50:4450 minutes, 44 secondsregional language. I'll see you guys in the next video

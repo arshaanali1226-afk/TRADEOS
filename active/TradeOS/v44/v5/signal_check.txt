@@ -1,0 +1,3 @@
+[('ENA', 850, 850, np.True_), ('ZRO', 850, 850, np.True_), ('ZK', 850, 850, np.True_), ('STRK', 850, 850, np.True_), ('W', 850, 850, np.True_), ('ALT', 850, 850, np.True_), ('NOT', 850, 850, np.True_), ('SAGA', 850, 850, np.True_)]
+48 278
+8652 archived signal rows reproduced

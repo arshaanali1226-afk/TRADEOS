@@ -1,0 +1,79 @@
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_closed (test_algo.Algo.test_closed) ... ok
+test_halt (test_algo.Algo.test_halt) ... ok
+test_repeat (test_algo.Algo.test_repeat) ... ok
+test_rewrite (test_algo.Algo.test_rewrite) ... ok
+test_session (test_algo.Algo.test_session) ... ok
+test_unknown (test_algo.Algo.test_unknown) ... ok
+test_aggregate (test_candles.CandleTest.test_aggregate) ... ok
+test_gap (test_candles.CandleTest.test_gap) ... ok
+test_lag (test_candles.CandleTest.test_lag) ... ok
+test_bad_data (test_engine.TestEngine.test_bad_data) ... ok
+test_cash_and_limit (test_engine.TestEngine.test_cash_and_limit) ... ok
+test_costs (test_engine.TestEngine.test_costs) ... ok
+test_kill_switch (test_engine.TestEngine.test_kill_switch) ... ok
+test_next_bar (test_engine.TestEngine.test_next_bar) ... ok
+test_prefix_invariance (test_engine.TestEngine.test_prefix_invariance) ... ok
+test_closed (test_feeds.Feeds.test_closed) ... ok
+test_equity (test_feeds.Feeds.test_equity) ... ok
+test_flat_reentry (test_handoff.Handoff.test_flat_reentry) ... ok
+test_gap (test_handoff.Handoff.test_gap) ... ok
+test_gate_loss_and_return (test_handoff.Handoff.test_gate_loss_and_return) ... ok
+test_higher (test_handoff.Handoff.test_higher) ... ok
+test_prefix (test_handoff.Handoff.test_prefix) ... ok
+test_exit_first (test_library.Rules.test_exit_first) ... ok
+test_no_future (test_library.Rules.test_no_future) ... ok
+test_reset (test_library.Rules.test_reset) ... ok
+test_conservation (test_ml.Filter.test_conservation) ... ok
+test_partial (test_ml.Filter.test_partial) ... ok
+test_prefix (test_ml.Filter.test_prefix) ... ok
+test_purge (test_ml.Filter.test_purge) ... ok
+test_reentry (test_ml.Filter.test_reentry) ... ok
+test_shadow (test_ml.Filter.test_shadow) ... ok
+test_validation (test_ml.Filter.test_validation) ... ok
+test_restart (test_platform.Platform.test_restart) ... ok
+test_breaker (test_portfolio.Risk.test_breaker) ... ok
+test_causal (test_portfolio.Risk.test_causal) ... ok
+test_monitor (test_portfolio.Risk.test_monitor) ... WARNING:root:Refresh failed: TimeoutError
+ok
+test_nse_fixture (test_portfolio.Risk.test_nse_fixture) ... ok
+test_shared (test_portfolio.Risk.test_shared) ... ok
+test_costs_and_cap (test_regimes.Regime.test_costs_and_cap) ... ok
+test_gate (test_regimes.Regime.test_gate) ... ok
+test_no_future (test_regimes.Regime.test_no_future) ... ok
+test_ties (test_regimes.Regime.test_ties) ... ok
+test_fixed_hold (test_swing.Transfer.test_fixed_hold) ... ok
+test_forward_guard (test_swing.Transfer.test_forward_guard) ... ok
+test_independent_daily (test_swing.Transfer.test_independent_daily) ... ok
+test_intrabar_scope (test_swing.Transfer.test_intrabar_scope) ... ok
+test_legacy_trace (test_swing.Transfer.test_legacy_trace) ... ok
+test_no_future (test_swing.Transfer.test_no_future) ... ok
+test_result_endpoints (test_swing.Transfer.test_result_endpoints) ... ok
+test_shared_account (test_swing.Transfer.test_shared_account) ... ok
+test_stop_and_limit (test_swing.Transfer.test_stop_and_limit) ... ok
+test_books (test_v1.Study.test_books) ... ok
+test_expiry_and_cost (test_v1.Study.test_expiry_and_cost) ... ok
+test_gate (test_v1.Study.test_gate) ... ok
+test_halt (test_v1.Study.test_halt) ... ok
+test_isolation (test_v1.Study.test_isolation) ... ok
+test_prefix (test_v1.Study.test_prefix) ... ok
+test_stop (test_v1.Study.test_stop) ... ok
+test_endpoints (test_v1_release.Release.test_endpoints) ... ok
+test_extension (test_v1_release.Release.test_extension) ... ok
+test_frozen_models (test_v1_release.Release.test_frozen_models) ... ok
+test_integrity (test_v1_release.Release.test_integrity) ... ok
+test_ledger (test_v1_release.Release.test_ledger) ... ok
+test_observations (test_v1_release.Release.test_observations) ... ok
+test_price_level_reconciliation (test_v1_release.Release.test_price_level_reconciliation) ... ok
+test_fail_closed (test_v1_safety.Safety.test_fail_closed) ... WARNING:root:Refresh failed: TimeoutError
+ok
+test_infinite (test_v1_safety.Safety.test_infinite) ... ok
+test_local_time (test_v1_safety.Safety.test_local_time) ... ok
+test_malformed_signal (test_v1_safety.Safety.test_malformed_signal) ... ok
+test_state_mismatch (test_v1_safety.Safety.test_state_mismatch) ... ok
+
+----------------------------------------------------------------------
+Ran 70 tests in 11.076s
+
+OK

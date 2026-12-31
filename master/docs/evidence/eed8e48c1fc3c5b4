@@ -1,0 +1,26 @@
+test_closed (test_algo.Algo.test_closed) ... ok
+test_halt (test_algo.Algo.test_halt) ... ok
+test_repeat (test_algo.Algo.test_repeat) ... ok
+test_rewrite (test_algo.Algo.test_rewrite) ... ok
+test_session (test_algo.Algo.test_session) ... ok
+test_unknown (test_algo.Algo.test_unknown) ... ok
+test_bad_data (test_engine.TestEngine.test_bad_data) ... ok
+test_cash_and_limit (test_engine.TestEngine.test_cash_and_limit) ... ok
+test_costs (test_engine.TestEngine.test_costs) ... ok
+test_kill_switch (test_engine.TestEngine.test_kill_switch) ... ok
+test_next_bar (test_engine.TestEngine.test_next_bar) ... ok
+test_prefix_invariance (test_engine.TestEngine.test_prefix_invariance) ... ok
+test_closed (test_feeds.Feeds.test_closed) ... ok
+test_equity (test_feeds.Feeds.test_equity) ... ok
+test_restart (test_platform.Platform.test_restart) ... ok
+test_breaker (test_portfolio.Risk.test_breaker) ... ok
+test_causal (test_portfolio.Risk.test_causal) ... ok
+test_monitor (test_portfolio.Risk.test_monitor) ... WARNING:root:Refresh failed: TimeoutError
+ok
+test_nse_fixture (test_portfolio.Risk.test_nse_fixture) ... ok
+test_shared (test_portfolio.Risk.test_shared) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 5.450s
+
+OK

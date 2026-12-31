@@ -1,0 +1,12 @@
+     mode   n  wins   win_pct       pf    ret_pct    dd_pct  net_ex_top3
+     base 164    57 34.756098 0.707234 -12.199056 14.961292 -1483.479987
+protected  40    14 35.000000 0.596161  -4.745965  5.134936  -738.138469
+     late 155    57 36.774194 0.752492  -9.604047 14.253296 -1224.966882
+   double 164    53 32.317073 0.567223 -19.553868 21.638999 -2207.202394
+61887 32504 status
+below threshold          31337
+occupied or outranked     1003
+accepted                   164
+Name: count, dtype: int64
+fixed Brier vs prior 0.2386854795375492 0.23798545693529147
+dynamic Brier vs prior 0.22886848011942934 0.22923498784551796

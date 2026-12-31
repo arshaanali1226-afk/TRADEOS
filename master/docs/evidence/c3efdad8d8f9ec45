@@ -1,0 +1,8 @@
+# TradeOS 4.2 | Offline sizing experiment
+Run python -m v41.sizing from TradeOS with numpy and pandas. See LEVERAGE.md and README.md for the underlying 11-asset switch replay. The fixed control is checked against the prior leverage study for both windows and both cost assumptions. No live trading code.
+
+sizing.csv holds all 112 scenarios. sizes.csv holds monthly detail, with gross and volatility in fractions. Day is UTC rebalance day, cost is a multiplier of 0.20% turnover fees and 0.06% daily synthetic short carry. Full starts in 2020 and recent resets equity in 2025 using prior signal history. Both end Dec 28 2026. Returns are cumulative and drawdowns use daily opens. Uninvested cash earns zero.
+
+Fixed targets 15% BTC or 7.5% short basket. Vol targets 8% annualized portfolio volatility estimated from 30 prior daily returns on the current weights, with a 0.25 to 2 multiplier. Accuracy doubles the smoothed win rate of past same-direction hypothetical monthly trades, adding four wins and four losses to up to 12 observations and excluding exits at decision time. Brake reduces size linearly with drawdown at monthly review, floored at 25% of base. Combined multiplies these three, capped at 2 times base. Capped limits it to 1. Smaller is a post-hoc comparison using 62% of fixed, chosen to approximate the brake's mean full-period exposure. It is not an independent optimization result.
+
+No deployment. Historical data have been reused and membership depends on availability. Small samples, synthetic shorts, daily marks and no actual order fills limit interpretation. All amounts are account units, with INR illustrations assuming constant exchange rates.

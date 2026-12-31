@@ -1,0 +1,23 @@
+Funding timestamps strictly prior. Baseline, ledger, overlap and halt checks passed.
+   model      mode   n  wins  win_pct    pf  ret_pct  dd_pct  net_ex_top3
+baseline   dynamic 599   221   36.895 0.872  -14.934  19.522    -1775.100
+baseline protected 181    71   39.227 0.991   -0.315   5.095     -306.788
+baseline    double 599   187   31.219 0.686  -36.956  37.746    -3953.711
+baseline      late 527   174   33.017 0.754  -23.342  25.420    -2599.841
+ funding   dynamic 419   147   35.084 0.746  -19.279  19.792    -2178.972
+ funding protected  17     2   11.765 0.094   -4.850   5.178     -535.067
+ funding    double 419   125   29.833 0.565  -35.068  35.221    -3744.945
+ funding      late 391   110   28.133 0.604  -26.815  28.206    -2940.305
+ bitcoin   dynamic 531   178   33.522 0.847  -15.095  17.500    -1782.295
+ bitcoin protected  46    15   32.609 0.695   -3.230   5.043     -595.778
+ bitcoin    double 531   160   30.132 0.658  -34.998  36.026    -3760.438
+ bitcoin      late 468   140   29.915 0.709  -24.687  26.467    -2734.903
+    both   dynamic 396   140   35.354 0.882   -9.152  19.742    -1199.325
+    both protected  83    34   40.964 1.073    1.253   5.205     -158.827
+    both    double 396   125   31.566 0.690  -25.422  31.063    -2811.526
+    both      late 366   103   28.142 0.695  -22.254  28.374    -2506.188
+      model  year      n     brier  constant    ev_mae
+0  baseline     0  32504  0.180937  0.180489  0.047793
+3   funding     0  32504  0.182634  0.180489  0.047490
+6   bitcoin     0  32504  0.182164  0.180489  0.047773
+9      both     0  32504  0.181575  0.180489  0.047468

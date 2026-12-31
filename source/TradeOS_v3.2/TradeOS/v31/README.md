@@ -1,0 +1,2 @@
+# TradeOS 3.1 range research
+Open TradeOS_Sideways.html. From TradeOS use the v3 environment and bundled trusted data. Run python -m v31.ranges then python -m v31.report then python -m unittest v31.check. All paths are offline. ledger.csv includes independent scenarios with overlapping exposures. Do not add across accounts. BTC has 15-minute exit stamps and hourly decisions. Cross-asset runs use 4-hour stamps. Times UTC. results.csv has 5,850 account scenarios. breadth and panels report cross-sectional summary statistics. No rule promoted or live configuration changed.

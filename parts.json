@@ -1,0 +1,43 @@
+{
+  "archive/005.zip": [
+    "64ef5a96b040cba1c4167081eb06f61e7368b673c13628d6527e75681f169367",
+    [
+      "005.zip.00",
+      "005.zip.01",
+      "005.zip.02"
+    ]
+  ],
+  "archive/038.zip": [
+    "6e3fdd8531decd236f589500e984e627193f61b5ab354adc1c03efaf812ee4bf",
+    [
+      "038.zip.00",
+      "038.zip.01",
+      "038.zip.02"
+    ]
+  ],
+  "archive/040.zip": [
+    "b6e7caaafdbb6e060ece0820b67981dcd01dba42a4b280c4d8c2960d462f421f",
+    [
+      "040.zip.00",
+      "040.zip.01",
+      "040.zip.02"
+    ]
+  ],
+  "archive/049.zip": [
+    "3597d51a47a3d64cfdb29edbc5136e6ecb2738cfe0323bae9157daa00bd62574",
+    [
+      "049.zip.00",
+      "049.zip.01",
+      "049.zip.02",
+      "049.zip.03"
+    ]
+  ],
+  "master/originals/TradeOS.html": [
+    "ba7ffcb5127a8d1007643eb07f78e29a31ba95392c4cfc835fc605d2f28bfdd9",
+    [
+      "TradeOS.html.00",
+      "TradeOS.html.01",
+      "TradeOS.html.02"
+    ]
+  ]
+}

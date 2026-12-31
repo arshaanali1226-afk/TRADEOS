@@ -1,0 +1,15 @@
+# Elite UpDown v0.3 — market proxy and research recorder
+Research-only. Existing v0.2 sources preserved. Five-year BTC market proxy via 60 monthly Binance spot archives Dec 2021–Nov 2026, SHA-256 per archive recorded. Data source: https://data.binance.vision and https://github.com/binance/binance-public-data. Not five years of individual trader histories, no reconstruction of missing trader records. TradeOS core inherited v4.3; separate from v4.7 development branch.
+## Run
+Inside TradeOS/updown:
+- python -m unittest -v test_paper test_research test_decision
+- python research.py --cycles 1 (append-only quotes, persistent market/outcome history and benchmark paper ledger; read-only HTTP)
+- python paper_report.py; python evaluate_research.py
+- python pretrain.py (bundled archive cache re-used)
+- python proxy_model.py; python proxy_horizons.py --horizon 15; python proxy_horizons.py --horizon 60 (requires pandas, numpy, scikit-learn)
+## Proxy models
+Fixed LogisticRegression on lagged momentum, volatility and volume, with 2021-24 train, 2025 validation, untouched 2026 holdout through November. Adjacent closing bars must be continuous. Nonoverlapping 15m/60m outcomes aligned to UTC windows, with the same lagged 5m predictors. Do not compare these as independent replications (common source and dates). Confidence threshold 0.55 set without tuning. 5m selected 55.37% on 3,119, 15m 55.37% on 2,866, 60m 54.46% on 852. All three below 60%; slight improvement versus naïve direction only. No estimated economic return for these: spot label != UpDown reference TWAP, no actual contract ask or fees. Model coefficients stored as JSON for reproducibility, not a deployed signal.
+## Actual UpDown recorder
+Strict quote time, status, positive depth, matched ticker, uncrossed prices; deduplicates identical book timestamps; first official settlement persisted and conflicting results logged. Outcomes recorded with observation timestamps. Feature materialization uses the first observable quote between 30-45% of round, one per ticker, joins prior results only if received before decision. Training gate >=500 usable labeled rounds and >=7 days (initial conservative engineering choice, not sufficient for deployment). Heldout assessment by UTC day with label availability purge. Economic gate defaults to skip until independent actual-UpDown calibration and considers contract price + estimated taker fee + buffer. This is a research guard, not an execution route. No credentials, deposit, account trading or continuous hosting configured. Optional service/timer examples are uninstalled.
+## Paper benchmark
+Market favourite at observed best ask, one hypothetical contract per ticker, no execution guarantee. First 8 positions all settled: 4 winners, total hypothetical spend $7.140782715, net -$3.140782715 after assumed 0.095*p*(1-p) fee. Original four all lost, next four all won with only $0.011774785 total gain. Highly correlated same-time market moves, no generalizable performance inference. Quote prices do not prove an actual fill. See paper_report.json for final run counts. New positions can remain pending. No real trades.

@@ -1,0 +1,20 @@
+<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1"><meta charset="utf-8"><title>TradeOS • Replay</title>
+<style>
+*{box-sizing:border-box}body{background:#0c171e;color:#f2f6f5;font:15px system-ui;margin:0 auto;padding:24px;max-width:980px}header,section,nav{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between}header{border-bottom:1px solid #34444c;padding-bottom:18px}b{color:#71e2bc}small,p,th{color:#a7bcc7;font-weight:400}select,article{background:#15262f;border:1px solid #30424c;border-radius:10px;padding:14px;color:inherit;font:inherit}select{max-width:100%}article{flex:1;min-width:125px}strong{display:block;font-size:23px;margin-top:5px}h1{letter-spacing:-1px;font-size:27px}svg{width:100%;margin-top:12px}td,th{text-align:right;border-bottom:1px solid #293a45;padding:10px 4px}td:first-child,th:first-child{text-align:left}table{width:100%;font-size:13px;font-variant-numeric:tabular-nums}nav,section{margin:18px 0}p{font-size:13px;line-height:1.6}@media(max-width:500px){body{padding:14px}select{width:100%}section{gap:8px}td,th{font-size:11px}}
+</style>
+<header><b>TradeOS / Research</b><small>Historical replay · Orders disabled</small></header>
+<h1>Paper account history</h1><nav><select aria-label="Market and interval" id="market"></select><select aria-label="Strategy" id="rule"></select></nav>
+<section id="stats"></section><article><small>Account value · simulated USDT</small><svg viewBox="0 0 800 195" role="img" aria-label="Simulated equity curve"><path stroke="#52616a" stroke-dasharray="5 6" id="base"/><path stroke="#71e2bc" fill="none" stroke-width="2.5" id="line"/></svg><header id="dates"></header></article>
+<p>Each rule starts with its own 10,000 simulated USDT. Values include assumed costs of 0.20% per side before tax. Daily positions can stay open. Intraday positions close at the UTC day boundary.</p>
+<h3>Latest simulated fills</h3><table><thead><tr><th>Bar start (UTC)</th><th>Side</th><th>Price</th><th>Units</th><th>Fee</th></tr></thead><tbody id="rows"></tbody></table>
+<script>
+const D=/*DATA*/null,$=id=>document.getElementById(id),fmt=n=>n.toFixed(2),date=t=>new Date(t).toISOString().slice(0,16).replace('T',' ');
+for(const [i,id] of ['market','rule'].entries()){for(const v of new Set(D.books.map(b=>b.id.split('/')[i])))$(id).add(new Option(v.replaceAll('_',' '),v));$(id).onchange=draw}
+function draw(){
+const b=D.books.find(x=>x.id===$('market').value+'/'+$('rule').value),a=b.curve,lo=Math.min(...a,10000),hi=Math.max(...a,10000),y=v=>185-175*(v-lo)/(hi-lo||1);
+$('stats').innerHTML=[['Return',fmt(a.at(-1)/100-100)+'%'],['Max drawdown',fmt(b.dd*100)+'%'],['Fills',b.count],['Replay state',b.halt?'Halted':b.qty?'Holding':'Flat']].map(([t,v])=>'<article><small>'+t+'</small><strong>'+v+'</strong></article>').join('');
+$('line').setAttribute('d',a.map((v,i)=>(i?'L':'M')+i*800/(a.length-1)+' '+y(v)).join(' '));$('base').setAttribute('d','M0 '+y(10000)+' H800');
+$('dates').innerHTML='<small>'+date(b.last+1-a.length*($('market').value.endsWith('1d')?86400000:900000)).slice(0,10)+'</small><small>'+date(b.last).slice(0,10)+'</small>';
+$('rows').innerHTML=D.fills.filter(f=>f[0]===b.id).slice(0,12).map(([,t,s,p,q,f])=>'<tr>'+[date(t),s,fmt(p),q.toFixed(5),fmt(f)].map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')||'<tr><td colspan="5">No fills</td></tr>'}
+draw()
+</script>

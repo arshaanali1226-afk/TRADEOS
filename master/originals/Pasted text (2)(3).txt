@@ -1,0 +1,482 @@
+0:000 secondsSo Aka and I recorded a algo video previously and we had an overwhelming response to that. In the video we asked
+0:088 secondsif you guys wanted to understand how to do a full-fledged algo, a fully automatic algo with order placement and
+0:1515 secondsthe response was quite amazing. Uh we were surprised and this video is for all of you who commented saying that you
+0:2323 secondswant a full-fledged uh algo [music] and uh we are going to be doing that today.
+0:2929 secondsBut uh if you're new to this uh channel, if you're watching this video for the first time, then please do make it a point to watch the previous video where
+0:3737 secondswe recorded which was on semi-automated algo. Uh we've established the uh premise for algo trading there. Uh
+0:4646 secondsincluding setting up the infra required for developing an algo which involved downloading uh codeex which is now
+0:5454 secondscalled chadcpt. They've changed the naming convention. We also downloaded um and connected Python libraries. Python
+1:031 minute, 3 secondslibrary. We connected uh we created an app on kite connect.
+1:081 minute, 8 secondsWe also uh instructed codeex or now chatgpt to download uh kite connect python SDK.
+1:171 minute, 17 secondsYeah.
+1:171 minute, 17 secondsYeah. So all of that was discussed in the previous uh video. Please do watch that. We are picking off this video
+1:251 minute, 25 secondskeeping the previous video as base. So in the last video as I just mentioned we developed a semi-automated algo and in
+1:311 minute, 31 secondsthis video the objective is to develop a fully automated algo.
+1:381 minute, 38 secondsNow Akshai before we deep dive is there anything uh different in terms of
+1:441 minute, 44 secondssetting up the infra required on the LLM side? Yeah. So with the Algo uh infra
+1:521 minute, 52 secondsthat we had created uh there is no difference. Uh but with the kite developer account that we had created uh last video also we had touched up on the static IP.
+2:002 minutesUh that we'll have to revisit today because the the order placement via APIs require a static IP uh whitelisting.
+2:092 minutes, 9 secondsOkay.
+2:092 minutes, 9 secondsSo that is the only bit that we'll be touching upon today and we'll be building up on the same dashboard that we built last time. So why don't you start with helping me understand what static IP is?
+2:202 minutes, 20 secondsPlease do remember I'm I'm not a tech guy. I don't have any tech background.
+2:252 minutes, 25 secondsSo please dump it down as much as you can and tell me what static IP is. Why should I care and how do I get this?
+Chapter 2: What is a static IP, and why do you need it?
+2:322 minutes, 32 secondsSo uh an IP is basically in like the simplest term it is your internet's address. Okay.
+2:382 minutes, 38 secondsSo uh you have two types of IP generally. So you have static IP. uh that is your address that does not change and then you have dynamic IP which changes often.
+2:472 minutes, 47 secondsUh so there is a sebi regulation now which was enforced from April 1st.
+2:522 minutes, 52 secondsUh there are a lot of different uh rules that have come up and one of the rule is to whitelist your static IP. Okay.
+2:582 minutes, 58 secondsSo essentially now for every broker you have to give them your static IP where your algo runs from and that IP as I
+3:063 minutes, 6 secondssaid static so it it cannot change often. [music] It has to remain the same uh throughout.
+3:103 minutes, 10 secondsOkay. uh on different broker platforms you can change it uh depending on how they allow you to change it. Uh usually as a rule it is a week uh before you can change your IP again and again.
+3:213 minutes, 21 secondsI don't know if this analogy is correct.
+3:233 minutes, 23 secondsSo tell me if this is if my understanding is okay. So static IP is basically a way for the regulators to
+3:313 minutes, 31 secondsidentify who this person is and where the order is coming from. Is that is that correct?
+3:373 minutes, 37 secondsYeah. So it is like an audit auditability you can you can trace where the orders are coming from. Okay.
+3:423 minutes, 42 secondsUh any bad actors any uh if if uh if if an algo goes rogue you can sort of so that they can come back to you and say boss this is on you.
+3:503 minutes, 50 secondsYeah exactly. So the brokers know that this is the algo this is it has come the orders are come from this whitelisted IP. Okay.
+3:573 minutes, 57 secondsSo it's just the other bit is that only the orders API are gated by the IP whitelist. So which is why in the last
+4:044 minutes, 4 secondsvideo we were able to do everything for the data using the data APIs.
+4:084 minutes, 8 secondsUh but now since we are building a fully automated system we would have to revisit the static IP.
+4:144 minutes, 14 secondsNow just to reconfirm I think when we are talking about fully automated the only difference between what we did previously and what we are about to do
+4:224 minutes, 22 secondstoday is the order placement. So order placement is going to be automated by the algo and hence this is called a fully automated uh system.
+4:314 minutes, 31 secondsYeah. And to do fully automated, we need static IP. Yes.
+4:354 minutes, 35 secondsRight. And what it is and why we need it, you just explained. How do I get it?
+4:404 minutes, 40 secondsSo there are a couple of things here. So a lot of us uh depending on what Wi-Fi you're using, either we are on a phone
+4:474 minutes, 47 secondsWi-Fi or a broadband or your home or office internet.
+4:514 minutes, 51 secondsU you have to ensure that while you have an IP that you that is visible, you have to ensure that it is remain static. So if you're on your phone Wi-Fi,
+5:005 minutesunfortunately IPs are not static. They change based on your cell tower location.
+5:055 minutes, 5 secondsUh it could be the same with your broadband also your home Wi-Fi uh or your office Wi-Fi. In that case, you'll have to basically reach out to
+5:125 minutes, 12 secondsyour uh internet service provider and ask them to assign you a static IP.
+5:175 minutes, 17 secondsYou're saying I can't hotspot and do a fully automated algo.
+5:215 minutes, 21 secondsYeah, you cannot hotspot and do a fully automated algo. So I will have to call my telecom provider, Vodafone, Jio,
+5:295 minutes, 29 secondswhatever and ask them please give me a static IP and follow whatever their procedure is. So that is step one. Yeah.
+5:365 minutes, 36 secondsOkay. So now for this video have you done that?
+5:395 minutes, 39 secondsUh yeah. So for this video we are at a static IP. We are at a location where the static IP is set. Uh but I'll quickly show you how you can retrieve your static IP.
+5:485 minutes, 48 secondsOkay.
+5:495 minutes, 49 secondsUh and also where to put it on the Kite developer account. Okay.
+Chapter 3: Adding your IP to Kite Connect
+5:525 minutes, 52 secondsUh yeah. So we'll just navigate to uh your browser and all you have to do is search here is what is my IP.
+6:006 minutesMy IP. Okay.
+6:016 minutes, 1 secondThis is the simplest way to know what your static IP is. Uh this is the public IP that is required uh uh to be whitelisted.
+6:086 minutes, 8 secondsSo there is no I so there are two different types of IPv4 IPs. You'll have an IPv4 and IPv6. Most brokers allow you
+6:166 minutes, 16 secondsto put uh both or you could choose to put either one.
+6:196 minutes, 19 secondsOkay. So in this case I can see my IPv4 is this. I I'll just copy it here or you can just copy directly.
+6:266 minutes, 26 secondsI'll navigate to my kite developer account that we had created last time.
+6:296 minutes, 29 secondsNo, but how do I know that is a static IP?
+6:336 minutes, 33 secondsWhatever IP you showed me, how do I know that is static and not [laughter] dynamic?
+6:386 minutes, 38 secondsYeah, essentially if your IP doesn't change often if your IP if you if you come tomorrow and it's a different IP, your IP is not static. It is dynamic and it's changing.
+6:476 minutes, 47 secondsOkay. Um so yeah so I copy the IP from here I navigate to the kite developer account
+6:546 minutes, 54 secondsuh it's already logged in in my case uh [music] and we have the the kite application that we created last time
+7:017 minutes, 1 secondthe my first my first algo is what we created in the previous video previous video yeah and we can see the status is active as well so um it's
+7:097 minutes, 9 secondsstill continuing uh right now
+7:127 minutes, 12 seconds[music]
+7:127 minutes, 12 secondsuh we have a sort of a indication here about the static IP Uh so very quickly now I'll show where
+7:207 minutes, 20 secondsto go and paste it. So in the top bar we have a profile tab where if we scroll down a bit uh we have a section for IP whitelist.
+7:297 minutes, 29 secondsOkay.
+7:297 minutes, 29 secondsThis was also available when we had first signed up when we had created the sign up account.
+7:347 minutes, 34 secondsSo that time we had skipped it but this time we we'll be putting the IP white list. Okay.
+7:397 minutes, 39 secondsUh so in my case I've already added the IP here. Uh if if it's not added on your end, you can just simply copy it from here.
+7:487 minutes, 48 secondsUh go to Oh yeah. So there is an update policy lets you know how often you can update it. So it can be updated only once per calendar week.
+7:557 minutes, 55 secondsOkay. Yeah. This is what you mentioned. Exactly. So once every 7 days. Yeah. Understood.
+8:008 minutesAnd yeah, so please double check the IPs as you'll not be able to change them again till the next Monday.
+8:058 minutes, 5 secondsOkay. So what you're showing is on uh what you're basically showing is how to enter this
+8:128 minutes, 12 secondsstatic IP on kite developer account. But it doesn't matter which broker you're trading with. They all provide this facility for you to submit your static IP.
+8:228 minutes, 22 secondsSo by rule every broker needs to have if you're placing orders via their API they need to be able to create yeah understood a UI where you can put your static ID.
+8:328 minutes, 32 secondsSo yeah, I'll just quickly put I agree.
+8:358 minutes, 35 secondsAnd all you have to do here is change your add a static IP. If there was one more in this case, I'll just be adding one below it. So
+8:428 minutes, 42 secondsSo you mean to say I can add multiple static IPs.
+8:458 minutes, 45 secondsYou can add only two static IPs. So if ever there was a connection issue or something happens, uh you could add uh another static IP and your ALGO still
+8:538 minutes, 53 secondssufficiently continuously. It's like a failover mechanism. Okay.
+8:578 minutes, 57 secondsYes. So also if in case people have the IPv6 also you could add both in [music] that case you will have both your IP.
+9:069 minutes, 6 secondsBy the way I I don't know what is IPv6 versus IP IPv4. Uh but I will not waste time on this video to figure that. I will Google it.
+9:159 minutes, 15 secondsNo. Yeah it is just it is basically different IPs uh but for your same connection. Okay.
+9:219 minutes, 21 secondsUm so yeah in this case I've added the current uh IP. It's already listed and once you add it here, you have to
+9:289 minutes, 28 secondssimply go down and click update and it'll automatically update your accounts IP.
+9:349 minutes, 34 secondsSo right now it's already been updated and since I don't want to re-update it, I'll just leave it as is.
+9:399 minutes, 39 secondsSo what we've done so far is so we did whatever we did in the last video which is setting up the algo connecting it to
+9:479 minutes, 47 secondskite connect and uh generating the signals.
+9:509 minutes, 50 secondsYeah. So from there the first step today is to ensure we give our static IP. Yeah.
+9:569 minutes, 56 secondsDone. So now that it is done how far where are we in the stage uh in
+10:0310 minutes, 3 secondsthe timeline of creating the algo are we good to go right away or is there anything else that needs to be done? No no no we are good to go right away.
+10:1210 minutes, 12 secondsThere is we have finished everything that is required. Again this was like the the layer of algo layer that we are building last uh last [music] uh time.
+10:2110 minutes, 21 secondsUh the only thing missing last time was the IP white list that has been added and now we can just go to building the algo end to end.
+10:2910 minutes, 29 secondsOkay. So that means to say we need to discuss what the algo is. Yes. Okay. What is it that you have in mind?
+Chapter 4: The trading strategy and its rules
+10:3510 minutes, 35 secondsYeah. So this time so last time we did a moving average crossover which worked very well for a screener. Yeah, this time we can probably do a
+10:4310 minutes, 43 secondspositional algo something slightly different where we will we will try and find stocks that are breaking out both in volume and price.
+10:5110 minutes, 51 secondsIt's a price volume breakout. Yeah. Okay.
+10:5410 minutes, 54 secondsAnd our entry would be based on uh how far if there is a if there is a retracement of the stock to uh the breakout candle.
+11:0311 minutes, 3 secondsSo essentially we want to catch stocks that have not already broken out or broken down we are taking a long only positional algo.
+11:1011 minutes, 10 secondsOkay. So if there is a retracement happening uh we have a certain tolerance limit and if the stock is retracing into that tolerance limit uh we will put a
+11:1911 minutes, 19 secondsbuy GTT order at the low of the breakout candle.
+11:2211 minutes, 22 secondsGreat. Uh let's now just define this a little further.
+11:2611 minutes, 26 secondsYeah, I understood it's a price volume breakout uh and you want to buy it when there is a retracement.
+11:3211 minutes, 32 secondsUh but how do you define a price breakout? How do you define a volume breakout? Is [music] it 1x the average 2x? What is it that you have in mind?
+11:4211 minutes, 42 secondsUh yeah. So uh in this case first uh before we discuss what the volume breakout is. So we'll be doing it over nifty 100 stocks. So we have a universe
+11:5111 minutes, 51 secondsdecided and for a credible volume breakout uh I think anything above 3x of the volume of the average for the last 20 you could 20 trading days or one month.
+12:0112 minutes, 1 secondOkay.
+12:0112 minutes, 1 secondUh and uh and similarly a price breakout as [music] well. So it's breaking out the previous uh 20 candles high. Okay.
+12:0912 minutes, 9 secondsAnd if these conditions are satisfied uh there is a signal generated there is there is another part of the signal which is that the stock also shouldn't
+12:1712 minutes, 17 secondshave broken past its tolerance. Uh so from the high of the breakout candle we will we will have a 1% high and a 1%
+12:2512 minutes, 25 secondslow and the stock technically has to trade in that band.
+12:2912 minutes, 29 secondsSo it shouldn't be a stock that has already broken out and then come back down after many days. uh and so yeah so those are the the final list of stocks
+12:3712 minutes, 37 secondsthat satisfies the volume price and tolerance [music] will be the list we will so I'll just quickly summarize that uh
+12:4412 minutes, 44 secondsbasically you are looking for stocks that have a volume breakout in the sense you are looking back 20 days prior
+12:5212 minutes, 52 secondstoday's volume should be 3x more than the average of last 20 days yeah condition one condition number two is you're looking at the price you're
+13:0113 minutes, 1 secondcomparing today's goes uh against the last 20 days and it should be uh it should be the high.
+13:0813 minutes, 8 secondsYeah, it should be greater than the previous high.
+13:1013 minutes, 10 secondsYeah, it should be greater than the uh close of the last 20 days.
+13:1413 minutes, 14 secondsYeah, the high. And then you are also ensuring after the breakout has happened, the stock is trading within 1% tolerance of uh of the high point.
+13:2713 minutes, 27 secondsYes. Right. Yeah.
+13:2813 minutes, 28 secondsAnd then you also mentioned about retracement. Yeah.
+13:3113 minutes, 31 secondsSo you're looking for the stock to have after doing this 1% tolerance, it should have retraced back.
+13:3913 minutes, 39 secondsYeah. So the tolerance is technically your retracement. So because you put a band uh the stock is trading, it's it you could say it's accumulating at the breakout candle range.
+13:4813 minutes, 48 secondsOkay.
+13:4813 minutes, 48 secondsAnd uh our assumption is that it might come down to the low of the breakout candle. So that's where the buy GT is.
+13:5513 minutes, 55 secondsOkay. Okay. So when this happens, you're going to place a your Algo is going to place a GTT order. Yeah, actually this sounds like a fairly straightforward algo.
+14:0414 minutes, 4 secondsYeah, ideally before we develop an algo and take it live, I would personally like to figure out if the idea is worth pursuing
+14:1314 minutes, 13 secondsor not and for that we need to back test. Yeah.
+14:1614 minutes, 16 secondsRight. We won't back test today because we've not planned for that.
+14:2214 minutes, 22 secondsBut guys, please let us know if you want to figure out how to back test an algo.
+14:2714 minutes, 27 secondsuh then I'm sure we can uh do a video on that. So please do comment below and let us know if you want us to do a video on back test and if there is a good response we will consider doing it.
+14:3814 minutes, 38 secondsYeah. So um so that is our algo that we have defined. Okay.
+14:4114 minutes, 41 secondsUm so uh the next step would be uh so in the last video we had built a dashboard. Okay.
+14:4714 minutes, 47 secondsUh we would be building all of this onto the same dashboard. So uh it isn't we are not doing the entire uh algo dashboard development journey this time.
+14:5614 minutes, 56 secondsM so on the same dashboard the same last step that we had we will be prompting um chpd uh it's no longer called codeex
+15:0315 minutes, 3 secondsit's called chp we'll be prompting uh chhat gpd to build onto the same algo okay so so very quickly the first step would be we would launch the dashboard that we
+Chapter 5: Launching the dashboard and logging in
+15:1215 minutes, 12 secondshad built last time okay so um so basically here you are referring back to the same folder where everything was
+15:2015 minutes, 20 secondsexactly yeah so depending on it should be available in your previous chats so the last time it was called my first algo. Yeah.
+15:2715 minutes, 27 secondsUh you can just create a new chat there in the same folder or if you're stored if the folder is in your uh uh desktop
+15:3515 minutes, 35 secondsyou could directly navigate to [music] Exactly.
+15:3815 minutes, 38 secondsSo now uh any since it was there in my previous chat I'm just going to create a new chat here in that same folder
+15:4515 minutes, 45 secondsand ask it to [music] can you launch the dashboard?
+15:5515 minutes, 55 secondsYeah. So, it's going to take a couple of minutes to launch the dashboard. Okay.
+15:5915 minutes, 59 secondsBy the way, all the prompts that we are using will be made available in the description.
+16:1116 minutes, 11 secondsYeah, Karthik. So, uh that GPT has launched it for us. Uh it's worked for about 1 minute and 30 seconds and told
+16:1916 minutes, 19 secondsme where it is hosted it. So, I'll just quickly right click and open it in an external browser. [music] Done. So this is our UI that we had login UI. This is exactly what we built last time.
+16:2816 minutes, 28 secondsLast time. So the same steps I'll have to put my API key, API secret and the request token that we had done the last time. Correct. Okay.
+16:3516 minutes, 35 secondsSo um I can quickly if I had stored it on my desktop you can take it directly from there. Uh I am just going to navigate to my account.
+16:4416 minutes, 44 secondsYeah. So I'm going to copy the API key from here. Paste it here.
+16:5016 minutes, 50 secondsUh I'm going to take my API secret.
+16:5616 minutes, 56 secondsYeah. So the API key and the API secret we got it from the developer account. Okay.
+17:0117 minutes, 1 secondUm the last time I had saved a I had saved it I bookmarked the URL for the request. Okay. Correct. Yeah.
+17:0717 minutes, 7 secondsSo I'm just going to use the same bookmark and I'm going to login.
+17:0917 minutes, 9 secondsYeah. By the way guys uh just to reiterate the fact your API key, your API secret uh is as good as login ID and
+17:1817 minutes, 18 secondspassword. Please do not share it with anyone. This is sensitive information. So this is meant only for your use.
+17:2517 minutes, 25 secondsSo uh again like [clears throat] last time we have been redirected to google.com. Okay.
+17:3017 minutes, 30 secondsAnd at the top the URL is what we care about. So we have a bit that says request token. Yeah.
+17:3517 minutes, 35 secondsAnd the same process again we just copy everything after the request token uh after the equals. and we going to go
+17:4217 minutes, 42 secondsback to our UI and we're going to log in.
+17:5117 minutes, 51 secondsYeah. So this is the same dashboard that we had last time.
+17:5517 minutes, 55 secondsUh the signals tab I can generate the signals as well. Okay.
+17:5917 minutes, 59 secondsSo now we will be building this algo onto the uh the same dashboard that we have here.
+18:0518 minutes, 5 secondsBut just to clear my confusion so whatever we did last time was a different set of conditions. So we are working with a different algo today. Yeah. Right.
+18:1318 minutes, 13 secondsSo okay.
+18:1518 minutes, 15 secondsSo what what we did just the meat of the algo for the last video has nothing to do with what we are going to do. Yes.
+18:2218 minutes, 22 secondsNow so everything we prompt right now will be what the algo is. So this was the last time's video that we had done the crossover signals that we generated.
+18:3018 minutes, 30 secondsUh this time we going to create a new tab for our algo signal. So the way we'll approach this automation is that first we'll again very similar to what we did with the crossovers.
+18:3818 minutes, 38 secondswe'll build our signals because you need to confirm uh at the end of it I'm just writing a prompt but I need to confirm the signals are true or not.
+18:4618 minutes, 46 secondsSo very similar to the last time we'll build our signals for this and we'll confirm on our kite portal and then we'll go ahead with building the automation.
+18:5518 minutes, 55 secondsDone. Okay. Um so I already have the prompt ready. I'll just navigate.
+19:0019 minutesSo these signals are useless for us today.
+19:0219 minutes, 2 secondsYeah. So this is just the last time's videos. Yeah. You just wanted to show it.
+19:0619 minutes, 6 secondsYeah. [music] Okay.
+Chapter 6: First prompt: Building the algo signals
+19:0819 minutes, 8 secondsYeah. So, I'm just going to navigate back to the chat GPT codeex that we have. And in the same uh chat, I'm just going to place the prompt here.
+19:1519 minutes, 15 secondsYeah. By the way, guys, this prompt is the meat of the algo. We will make this available uh for you in the description.
+19:2319 minutes, 23 secondsUh this is a fairly lengthy uh prompt.
+19:2619 minutes, 26 secondsUh I don't think so we can go through this in this video. But please do check uh the prompt in the description uh or wherever we are going to make it
+19:3419 minutes, 34 secondsavailable. If you have any uh questions around that, please do feel free to comment and we will get back uh with our response for that.
+19:4219 minutes, 42 secondsYeah. So just going to uh but just to reiterate the prompt is basically explaining to Chad GPT
+19:5019 minutes, 50 secondswhatever we discussed a while ago in terms of identifying price and volume breakout and also ensuring that the price is within the 1% tolerance band.
+20:0020 minutesYeah. Yeah.
+20:0020 minutesSo I'll just and this prompt does not include order placement yet, right?
+20:0720 minutes, 7 secondsYeah. So just to clarify again, yeah, this prompt does not include order placement yet. So the way we would go about building automation uh because
+20:1520 minutes, 15 secondsautomation is a real meat. It it actually uh impacts your capital. So uh how we would go about this is first we'd build the signals. We confirm if what we
+20:2420 minutes, 24 secondsare thinking about is exactly what codeex has been able to think as well or produce as well for us.
+20:3020 minutes, 30 secondsAnd once that confirmation is there, we would go about doing the uh automation process. Makes sense? Yeah.
+20:3720 minutes, 37 secondsSo yeah, this is going to take a couple of minutes as well. Okay.
+20:4020 minutes, 40 secondsUm just quickly glancing through the prompt, it's the same logic. There's a new tab, Algo signals tab. It tells you
+20:4720 minutes, 47 secondshow how how far back you want your uh volume loop back. for 20 days your price look back uh your multiplier that we had
+20:5520 minutes, 55 secondsdiscussed the 3x and the tolerance that is there in percentage so and then so it has a little bit about what the strategy is and then it also
+21:0321 minutes, 3 secondstells how we want it to look so how the table would look at the end so that's what this prompt does uh we
+21:1021 minutes, 10 secondswould have it in the description maybe uh you can go it's it's a fairly easy Yeah.
+21:2221 minutes, 22 secondsSo, yeah, Karthik, it's worked for about 8 minutes and it's uh it's done what the prompt has told it to. So, let us know what is happening here.
+21:3021 minutes, 30 secondsUh very quickly, we'll just navigate to the dashboard.
+21:3321 minutes, 33 secondsOkay. So, in the dashboard, we are Are you expecting to see signals? Yes.
+21:3821 minutes, 38 secondsSo, this has also scanned the price history.
+21:4121 minutes, 41 secondsYeah. So, it has also it has built it for us.
+21:4421 minutes, 44 secondsIt's just one button away from scanning generating the signals for us.
+21:4821 minutes, 48 secondsSo, as you can see here, a new tab has been added called Algo signals.
+21:5221 minutes, 52 secondsI'll just navigate there. And there's a button. Oh, it's it's scanning already. It's already scanning.
+21:5721 minutes, 57 secondsYeah. So, since it's launched the dashboard, it is also scanning.
+21:5921 minutes, 59 secondsOkay. So, in your prompt, you you specified to call this tab Algo signals.
+22:0622 minutes, 6 secondsYeah, I specified to call it Algo signals. I gave it all the rules that I had and now it's going through the universe of 100 stocks. So it has told
+22:1322 minutes, 13 secondsus yeah there are four triggered breakouts.
+22:1622 minutes, 16 secondsIt's scanned about 100 stocks and uh it has basically it is also ranked it by age here. Okay.
+22:2422 minutes, 24 secondsSo the most recent uh breakout is cold India is cold India. Yeah.
+Chapter 7: Checking the signals against Kite charts
+22:2922 minutes, 29 secondsCan we go to kite and uh check and validate whether it's as per our this thing.
+22:3522 minutes, 35 secondsSo uh I think it's we just one more now it's finished it scan. So it has got us five stocks. Okay.
+22:4222 minutes, 42 secondsMaybe we can just check co India because it's the most recent. Yeah. So I'll just navigate to uh my kite. Okay.
+22:5322 minutes, 53 secondsOkay. So I'm already logged in. Okay.
+22:5522 minutes, 55 secondsUh very quickly we'll just search [music] coal India.
+23:0323 minutes, 3 secondsSo also I forgot to mention it's on a daily time frame.
+23:0623 minutes, 6 secondsYeah. So with respect with respect to coal India, we can see there is a volume breakout happening. Okay.
+23:1223 minutes, 12 secondsSo the day also was given. So one second can you go back to that? Yeah.
+23:1623 minutes, 16 secondsYeah. So I I see another large green candle. Yeah.
+23:2123 minutes, 21 secondsWhich is slightly larger than the current day candle. Yes.
+23:2523 minutes, 25 secondsBut I'm guessing this is um because it's taking a 20-day average.
+23:3123 minutes, 31 secondsYes. [music] So it's taking a 20day average and the signal that is giving the age is 2 days ago. So it is this candle and it is taking the last 20 days that is here.
+23:4023 minutes, 40 secondsSo about a month of trading day.
+23:4223 minutes, 42 secondsYeah. And so the candle volume is fine. I think the candle is also breaking the high the previous high 20-day high. Yeah.
+23:5023 minutes, 50 secondsOh okay.
+23:5123 minutes, 51 secondsAnd so now the the logic here was at the high of the close of this candle there is a tolerance limit that is there. As
+24:0024 minuteslong as the stock closes within the tolerance limit, our understanding is that it would come and retrace back eventually to the low of this breakout
+24:0724 minutes, 7 secondscandle, [music] which is where we would be placing our buy GD order. Okay.
+24:1124 minutes, 11 secondsUh maybe we see one more stock just as confirmation. Yeah. Uh I think there was KOC. Yes. So Kak about 6 days ago.
+24:2024 minutes, 20 seconds6 days ago. Yeah. So just navigating [music] to Kodak. Yeah. So uh 6 days ago is this talk.
+24:2824 minutes, 28 secondsMhm.
+24:2924 minutes, 29 secondsUh 3. Yeah. So this candle here is the breakout is 3x the average breakout of the last 20.
+24:3724 minutes, 37 secondsUh and again it's within a price range here. [music] Understood. Yeah. So that satisfies our tolerance as well.
+24:4424 minutes, 44 secondsSo both a volume and a price breakout happening. Yeah.
+24:4824 minutes, 48 secondsAnd within the tolerance range.
+24:4924 minutes, 49 secondsWithin the tolerance range. So essentially the tolerance range is to prevent. So if KOTC had rallied all the way up and then come back down, it is a
+24:5824 minutes, 58 secondsYeah, you don't want to be stuck in the fall signals. So the tolerance helps.
+25:0225 minutes, 2 secondsThis is the candles that remain within the tolerance range. So KOTC also satisfies this.
+25:0725 minutes, 7 secondsYeah. So Algo now has uh I mean clearly it is identifying stocks based on the conditions that we specified.
+Chapter 8: Automating buy GTTs and adding a stop-loss
+25:1825 minutes, 18 secondsUh great. Uh what is the next step? The next step is order placement, right?
+25:2225 minutes, 22 secondsWhich is the next step is the automation which is GTT which is the buy GTT. So very quickly what I'll I'll just explain. So we would
+25:3025 minutes, 30 secondsbe putting a buy GT at the low of the breakout candle. Okay.
+25:3425 minutes, 34 secondsAnd uh since risk management also is something that we should always include in alos uh uh I'll be adding a 2% sorry I'll be adding a 5% uh stop-loss.
+25:4425 minutes, 44 secondsYeah. So so okay part one is we've identified the breakout.
+25:5125 minutes, 51 secondsYeah. The second part is once uh the breakout is identified.
+25:5625 minutes, 56 secondsObviously when you develop an algo, you're not going to go back and check each and every signal. Yeah.
+26:0026 minutesYou would want the system to automatically place the GT order for you. Yes.
+26:0526 minutes, 5 secondsRight. Uh and then once the GT is placed, the third part is risk management. Yeah. Which is placing of a stop-loss order. Yes.
+26:1326 minutes, 13 secondsSo so that stop-loss order will be triggered once the GTT is uh in the is in place. Right.
+26:1926 minutes, 19 secondsYeah. So the stop loss will be triggered once the order is complete complete of course.
+26:2326 minutes, 23 secondsSo once the trigger GT trigger is hit uh uh again so this is an algo that you will have to authenticate every morning.
+26:3026 minutes, 30 secondsSo you will you will log into this algo and every morning it will check whether the GTT triggers that it had that it had placed the previous day or the previous couple of days has been hit or not.
+26:4126 minutes, 41 secondsAnd depending on if those signals have been hit it will then place a stop loss just to protect your So basically in that way correct me if
+26:4826 minutes, 48 secondsI'm wrong. Yeah, the algo not only scans for signals.
+26:5326 minutes, 53 secondsYeah, it will also scan for the status of the order that has been placed. Yeah.
+26:5826 minutes, 58 secondsIf an order has been placed, GTT has been placed, then it will place a stop-loss order.
+27:0527 minutes, 5 secondsExactly. So it is it is not only finding signals for the day, it is also ensuring that the orders that are placed by this algo
+27:1327 minutes, 13 secondsuh the last couple of days or whenever you have been running the algorithm and it's placed these GT orders, it has to keep a memory of those orders. Okay.
+27:2127 minutes, 21 secondsUh and so effectively it's keeping a state it's it's managing the state of all the orders and all the actions it has been doing.
+27:2727 minutes, 27 secondsOkay. Okay. Now let's say a signal is generated uh today at 11:00
+27:3427 minutes, 34 secondsand uh and I want the order to be placed you know uh the GTT to be placed uh
+27:4227 minutes, 42 secondsright then because the condition is satisfying let's assume it's come to the low of the breakout candle. Yeah.
+27:4827 minutes, 48 secondsU so for that will the algo do it automatically or do I have to run it
+27:5427 minutes, 54 secondsagain? No. So the first time you log in uh it could be morning by 8 or 9 or whenever you tend to log in.
+28:0228 minutes, 2 secondsUh as long as this algo or the system doesn't shut down the algo is constantly working.
+28:0828 minutes, 8 secondsOkay. So now that means to say morning as soon as I authenticate or in simple words run my [music] algo
+28:1628 minutes, 16 secondsuh it'll continuously scan monitor the placement of GTT.
+28:2128 minutes, 21 secondsYeah. Once GTT is placed, the uh stop-loss order will also be placed. Placed.
+28:2828 minutes, 28 secondsSo there is no need for the user to run the algo again and again.
+28:3228 minutes, 32 secondsYeah. Yeah. There is no need for the user to run the algo again and again.
+28:3528 minutes, 35 secondsYeah. No need to press that run algo button. Yeah.
+28:3828 minutes, 38 secondsSo just the first time in the morning when they set up the system, they would just need to click the button and see the new orders or just run. The button is essentially to run the dashboard.
+28:4728 minutes, 47 secondsYeah. And post that it is automated and probably this is why it is called a fully automated system. Yeah. Yeah.
+28:5328 minutes, 53 secondsOkay. Super. So let's uh so yeah. So now we'll get to the next problem.
+28:5828 minutes, 58 secondsOne second. I know the next thing that you're going to do is place GTT. Yeah.
+29:0229 minutes, 2 secondsUh but for the sake of my satisfaction, can you show me your GT order uh tab? I just want to see it's all empty. I just
+29:1029 minutes, 10 secondsYes. Yes. So I'll just quickly navigate to my orders tab. So no GTT orders, no orders as well. So completely empty.
+29:1829 minutes, 18 secondsSo after your next prompt to the ALGO, yeah, I'm assuming GTT orders will be placed.
+29:2429 minutes, 24 secondsYes. So this section should be filled with the orders that are there, the signals that are there in the Okay, exciting. Let's do that.
+Chapter 9: Second prompt: Adding order automation
+29:3129 minutes, 31 secondsYeah. So the next step is to add the next prompt. I'll quickly go back to our chat that was here. Okay. And place a prompt here.
+29:3929 minutes, 39 secondsAnd it should automatically by the way this prompt also will be made available uh to you in the description.
+29:4829 minutes, 48 secondsBut then please understand that this prompt is actually going to place an order. So we will modify the prompt uh
+29:5529 minutes, 55 secondsto remove the order placement and share a modified prompt with you all in the description. Uh a do you want to talk
+30:0230 minutes, 2 secondsabout what modification we intend to do with the prompt?
+30:0530 minutes, 5 secondsYeah. So with this prompt uh the current prompt that we are using right now will place the orders. So the only thing that we'd be modifying here is we'd be
+30:1230 minutes, 12 secondsremoving the order placement APIs that are there.
+30:1530 minutes, 15 secondsUh this prompt essentially without that would have everything else which [music] is the logic of your buys at which level it would place the buy GT
+30:2430 minutes, 24 secondsorder. Uh essentially you could think of it as a dummy order placement.
+30:2830 minutes, 28 secondsThe prompt that we'll be sharing online would be a dummy order placement. So it'll manage the state of your previous orders. M it'll manage the state of your current
+30:3630 minutes, 36 secondsorder. So and by state I mean uh whether those orders are placed or not, whether they're rejected or cancelled. So it'll track it every day.
+30:4330 minutes, 43 secondsUh just that the order placement bit would not be there in the process.
+30:4630 minutes, 46 secondsYeah. Now if I'm watching this video and getting inspired to develop my full algorithm, what am I supposed to do by looking at the second prompt which you're going to modify and share?
+30:5630 minutes, 56 secondsYeah.
+30:5730 minutes, 57 secondsHow do I do how do I replicate on my own? Yeah.
+31:0131 minutes, 1 secondUh whatever we are doing. Um so the prompt will still have the meat of its section which is uh how to place the
+31:0831 minutes, 8 secondsorders, what level is placing the orders and also the most important part of the algo is the state management. [music] Uh essentially when a lot of us build
+31:1731 minutes, 17 secondsalos for the first time uh we don't end up thinking about state management as a very important bit. So correct.
+31:2331 minutes, 23 secondsUh if I were to run the without state management, if I were to run the same algo tomorrow, it would place another set of GT orders
+31:3031 minutes, 30 secondsand then if I run it the next day, it would place another set. So essentially there's nothing stopping it from placing orders.
+31:3631 minutes, 36 secondsSo state management is very very essential.
+31:3931 minutes, 39 secondsUh it keeps a track of all the orders it has placed earlier. Uh all the signals that are coming right now and whether these orders are completed,
+31:4731 minutes, 47 secondsrejected, failed. Uh it has all the logic there. [music] Okay. So the prompt that we will share will have the meat of the logic just the order placement bit is missing.
+31:5631 minutes, 56 secondsOkay.
+Chapter 10: Running the algo live
+32:0632 minutes, 6 secondsSo yeah Karthik uh the next prompt is also done. It has implemented a GDD placement workflow. Taken about 9 minutes to develop that.
+32:1432 minutes, 14 secondsYes, it's taken about 9 minutes to do the entire bit. So quickly navigating to the dashboard.
+32:1932 minutes, 19 secondsOkay. So just to confirm it, it wouldn't have placed GTT just yet, right?
+32:2532 minutes, 25 secondsYeah, it wouldn't have placed GTT just yet. So this GTT order tab is empty as we saw last time. Okay.
+32:3032 minutes, 30 secondsUh now it requires there is a GT placement tab that has been created again. Nothing here.
+32:3632 minutes, 36 secondsSo every morning we would have to run the scanner. So this is now just to be super clear. Yeah.
+32:4232 minutes, 42 secondsNow I've developed my algo. We've developed our GTT placement uh uh part also. So today is a fresh day. I log in and I run.
+32:5232 minutes, 52 secondsYeah.
+32:5332 minutes, 53 secondsRight. So now this is going to look for signals.
+32:5532 minutes, 55 secondsYeah. So this is going to look for signals uh for uh so Kota and Cole India should show up again.
+33:0133 minutes, 1 secondShould show up again and post that signal. So every morning you would log into your dashboard should run the scanner and then we have a new button called run live.
+33:0933 minutes, 9 secondsYeah, that's what I was noticing. Yeah.
+33:1133 minutes, 11 secondsYeah. So this this button essentially runs the algo live constantly. So if there's an order that needs to be placed, it will place the order.
+33:1833 minutes, 18 secondsYeah. Now before you do this, can we just reconfirm if our GT is empty?
+33:2333 minutes, 23 secondsYeah. So I'll just quickly go to the GTD tag, [music] we can see it's empty. It's empty. Okay. Great. Okay. So going back to the dashboard. Okay.
+33:3033 minutes, 30 secondsUh I'll quickly India is there. Yes. Kak, Semens, H, and Titan.
+33:3533 minutes, 35 secondsOkay. So it's going to place GTT for all these stocks. Yes, it's going to place GT for all. It's supposed to place at least. Okay.
+33:4333 minutes, 43 secondsSo once placed uh it should then also so tomorrow if I were to open the dash dashboard it shouldn't replace the same
+33:5033 minutes, 50 secondsbecause these [music] these uh scans these sorry uh breakout triggers would also be there tomorrow.
+33:5633 minutes, 56 secondsCorrect. Yeah. Yeah. I mean clearly the Titan one is running for 19 days. Exactly. H for 17 days.
+34:0234 minutes, 2 secondsSo you only need to place the order once.
+34:0434 minutes, 4 secondsOnce and then manage or track whether what is happening so that we can then place uh the order again.
+34:1234 minutes, 12 secondsSo now the GTT placement tab is also filled populated. It tells us uh the status of the account tells us the buy status whether it is success or not.
+34:2134 minutes, 21 secondsOkay.
+34:2134 minutes, 21 secondsUh and then it is saying stop-loss status is pending planned after the buy.
+34:2634 minutes, 26 secondsWhen the buy trigger is hit again this is the part of the state management. Okay. Right.
+34:3034 minutes, 30 secondsSo once the buy trigger is hit then the stop loss would be triggered.
+34:3334 minutes, 33 secondsYeah. Now actually so just can you just scroll to the left please? Yeah.
+34:3634 minutes, 36 secondsYeah. So here u you've decided the quantity to be one.
+34:4234 minutes, 42 secondsNow but in reality a quantity can be decided based on as a percentage of capital. So exactly
+34:4934 minutes, 49 secondsthat that means to say for an algo developer there is this entire unit or part of cash management that can go into algo. Right.
+34:5934 minutes, 59 secondsYeah.
+35:0035 minutesSo which we've not done today. We've just by defaulted we defaulted it to one quantity
+35:0635 minutes, 6 secondsbut it can be let's say I have 10 lakh as my trading capital it can be a percentage of that it can
+35:1335 minutes, 13 secondsbased on how many how much capital is used uh the algo can see what is the balance capital and then place according to that
+35:2235 minutes, 22 secondsalso exactly right so so that that entire thing is a different universe of trading uh yeah so what we have done here is automatic management at the basic step.
+35:3335 minutes, 33 secondsUh there is also risk management that we have very small we have applied a 5% risk.
+35:3835 minutes, 38 secondsUh but ideally you would have order management, you would have your risk management, you would have your cash management. How you decide what is a
+35:4435 minutes, 44 secondsbetter uh signal to trade on? So uh we have the signals here.
+35:4935 minutes, 49 secondsUh but is maybe a younger age better than the older age? Has it been uh [music] retracing for many days? Is that a good signal or not? Yeah.
+36:0636 minutes, 6 secondsAlo that.
+36:0736 minutes, 7 secondsYeah. Yeah. So I mean this is just to give a sense of how to develop a fully automated algo. Yes. Uh there are several nuances to this.
+36:1636 minutes, 16 secondsUh we spoke about cash management. Yeah.
+36:1936 minutes, 19 secondsChecking margins etc. Now obviously like what you touched upon just now is the the recency of the order and and
+36:2736 minutes, 27 secondsqualifying whether a signal is worth pursuing or not.
+36:3236 minutes, 32 secondsAll that's part of back testing also I'm guessing. Exactly.
+36:3636 minutes, 36 secondsSo that video we can do separately if users want uh where we can back test an algo strategy itself.
+36:4336 minutes, 43 secondsYeah maybe something around optimizing an algo. So we built an algo but what is the optimum parameter of your particular algo? Exactly. Yeah. Now, yeah, you
+36:5236 minutes, 52 secondsshowed you clicked on the GTT placement and we saw this.
+36:5636 minutes, 56 secondsNow, the same thing should also be on kite, right?
+36:5936 minutes, 59 secondsYeah. So, quickly navigating [clears throat] to the kites terminal.
+37:0237 minutes, 2 secondsSo, we can see here RGT tab has all of the same stocks. Yeah. Uh quantity is one.
+37:1037 minutes, 10 secondsYeah. And so, they're pending a trigger.
+37:1237 minutes, 12 secondsSo, it also tells you how far you are from the trigger.
+37:1537 minutes, 15 secondsUh and your status whether it is active or not.
+37:1737 minutes, 17 secondsOkay. Now the stop-loss bit is uh also built right?
+37:2337 minutes, 23 secondsYes. So the stop-loss bit is also built here. Okay.
+37:2537 minutes, 25 secondsSo very quickly it [music] if I just navigate to the side it tells that it's planned after the buy order is hit. Correct. Yeah.
+Chapter 11: Checking for duplicate orders
+37:3237 minutes, 32 secondsUm one more check we can do. So when you're building something like this is will it multip it place multiple uh
+37:3937 minutes, 39 secondsbuys. So if I were to run the same button [music] again run live.
+37:4337 minutes, 43 secondsYeah. So this is assuming the second day. Ah this is assuming the second day.
+37:4737 minutes, 47 secondsOkay. So that is something that is also a good check to have. Again, uh much of this code is written by an AI though doing it really really well and over time it has gotten really really good.
+37:5737 minutes, 57 secondsNow [music] uh these are small checks that you should always add when you build an algo.
+38:0138 minutes, 1 secondRight. So you're simulating day two and running.
+38:0538 minutes, 5 secondsSo I'm simulating day two again. So I've run this GT placement says Yeah. So you can say now the account state says already active.
+38:1338 minutes, 13 secondsYeah. uh it was before it was success and it was order place. Now the state management has taken over and it has let
+38:2038 minutes, 20 secondsus know that there is an GT already active already in the system.
+38:2338 minutes, 23 secondsSo there is no need to place another quantity. Yeah. So this bit is there in the prompt.
+38:2838 minutes, 28 secondsSo I mean obviously there are no GTS placed because the because we are still away from far away from quite far away
+38:3538 minutes, 35 secondsfrom the thing. Uh I don't know if you can wait for it to trigger. Yeah.
+38:4038 minutes, 40 secondsBut assuming that uh it places a GTT order. Yeah.
+38:4438 minutes, 44 secondsUh GTT gets triggered then the next step u the algo is expected to do is place a stop-loss order. Stop loss order. Yes.
+38:5238 minutes, 52 secondsOkay.
+38:5338 minutes, 53 secondsSo this while so since the algo runs live every day uh what we have built here is a dashboard that we log into
+39:0039 minutesuh we run the scanner and we run it live.
+39:0339 minutes, 3 secondsRun it live essentially keeps this algo uh alive. So as the as the orders are getting triggered so it is constantly
+39:1039 minutes, 10 secondschecking whether your previous GT orders are triggered and then it places a stop-loss order.
+39:1539 minutes, 15 secondsSo let me just summarize whatever I've learned so far.
+39:1939 minutes, 19 secondsUh so obviously the first part of this entire thing was discussed in the previous video.
+39:2539 minutes, 25 secondsYeah. So where we develop the infrastructure to develop our algo right from uh chat GPT to
+39:3239 minutes, 32 secondsyeah Python libraries and kite connect python libraries and nodejs all that stuff we created an app on kite connect.
+39:4139 minutes, 41 secondsU so that established our algo infra.
+39:4539 minutes, 45 secondsUh in this video we discussed we we are we are attempting to take that conversation forward with uh trying to make this entire algo fully automated.
+39:5439 minutes, 54 secondsUh the first thing that we had we spoke about was the need for static IP uh and how to get a static IP and how to
+40:0240 minutes, 2 secondsconnect that static IP onto our dashboard could we did that on kite connect it could be on any broker's platform all of
+40:1140 minutes, 11 secondsthem have uh facility to do that post that was fairly simple it was literally
+40:1740 minutes, 17 secondsjust two prompts uh first prompt was to define our algo and uh let the uh coding
+40:2640 minutes, 26 secondsagent or LLM or chart GPT to uh develop this ALGO for us and it added that ALGO signal onto our dashboard.
+40:3440 minutes, 34 secondsYeah.
+40:3540 minutes, 35 secondsUm the second part was uh order placement, right? Uh which is GTT placement for us.
+40:4340 minutes, 43 secondsThere's also the third part of stop-loss placement which we've not seen live. Yeah.
+40:4840 minutes, 48 secondsUh but I'm guessing it is uh it is in place. the AI has developed it
+40:5440 minutes, 54 secondsand uh and then you know you everyday log whatever you've developed click on run live and this should essentially run
+41:0341 minutes, 3 secondsyour algo seamlessly yes right yes uh before we close the video ashai any
+Chapter 12: Essential checks before using an AI-built algo
+41:1141 minutes, 11 secondspiece of advice for aspiring algo traders what they should keep in mind what are the usual pitfalls and uh where
+41:2041 minutes, 20 secondscan people uh where do people usually go wrong? Yeah. Yeah.
+41:2441 minutes, 24 secondsUm so uh again we we have since we have not coded anything much of our faith is like rested upon ch here in this case.
+41:3341 minutes, 33 secondsSo every step there should be a confirmation step.
+41:3641 minutes, 36 secondsSo if you were building a signal if you're just pulling data there has to be confirmation of whether the data you have received is right.
+41:4241 minutes, 42 secondsSo best way to check is you pull the data you go back to your kite correct account and you check if the data is correct. Then would be the signals. M so since in the last video we
+41:5041 minutes, 50 seconds[clears throat] did a moving average crossover in this video the signals were very complex there are multiple moving parts of a volume breakout of price breakout and tolerance
+41:5841 minutes, 58 secondsand we then confirmed it with again kite as well. Uh similarly for order placement also uh the best way would be to instead of
+42:0742 minutes, 7 secondsgoing to a directly directly adding the orders API maybe uh we add a dummy tab we confirm the buys and the sell levels
+42:1542 minutes, 15 secondsagain because this is your actual capital getting automatically placed as an order.
+42:2142 minutes, 21 secondsSo we do a dummy tab and then once you're okay with everything uh we can add the orders API. Yeah. So I
+42:2942 minutes, 29 secondsunderstand what we've developed is a positional algo. So runs it could probably some this is something good for a swing trader.
+42:3742 minutes, 37 secondsYeah.
+42:3742 minutes, 37 secondsUh but what about a fully automated system for someone who wants to do shorterterm trading
+42:4542 minutes, 45 secondsmaybe intraday maybe uh buy today sell it tomorrow.
+42:5042 minutes, 50 secondshelp me understand what are the order types available, what are the data sets available, how do I learn more about this? Uh give me some overview of that please.
+43:0043 minutesYeah, so uh with every broker API, they'll have their own documentation. Uh since we have used kite connect API, uh I'll just quickly navigate to the kite connect documentation.
+43:1143 minutes, 11 secondsSo depending on which uh broker API you're using, you'll have to go to the documentation [music] page. Uh I'll just go to the kite
+43:1843 minutes, 18 secondsconnect API documentation the first link that comes here. So this is the API documentation that is there.
+43:2543 minutes, 25 secondsUh again codeex uh because this documentation has been there for so long and it is it is available on the internet for free. Codex already has
+43:3343 minutes, 33 secondscontext of it which is why we are able to build so much without having given the documentation. [music] Uh but to make make it much easier because we know a lot of us a lot of the
+43:4143 minutes, 41 secondspeople are using uh different LLMs. We have an agent set up here. It's also a tab here on the side. Okay.
+43:4743 minutes, 47 secondsUh so all you can do is uh if you were to develop if you were developing something and you wanted it to know exactly what APIs are there, you can
+43:5443 minutes, 54 secondsjust copy this entire uh link and uh basically give this link to chatg in chat and ask it to learn everything
+44:0344 minutes, 3 secondsthere is about kite connect API from this link.
+44:0544 minutes, 5 secondsThis this is your way to train the model.
+44:0844 minutes, 8 secondsYeah, this is a way to train the model on what APIs are available. So in the same chat I'm just going to show you how to do it. So I'll just give it the link
+44:1544 minutes, 15 secondsand just tell it uh can you learn about agent setup from here and that's it. So
+44:2444 minutes, 24 secondsif you were doing this from scratch uh uh for the first time maybe you can just navigate to the kite API documentation go to agent setup and give it this link.
+44:3444 minutes, 34 secondsOkay and it'll automatically understand uh what APIs are available. This will also basically in simpler terms chat GPT or
+44:4444 minutes, 44 secondswhatever whichever LLM this will understand all the different types of orders available. Yeah.
+44:5044 minutes, 50 secondsAnd I can define my algo and it will tell me whether that's possible or not. Yes. Exactly. Okay.
+44:5544 minutes, 55 secondsSo that is one bit of the API documentation.
+44:5944 minutes, 59 secondsSeparately. Uh you could either ask chargex what your algo is and whether you can do it with kite APIs or not.
+45:0645 minutes, 6 secondsUh or ask it to tell you. So there are multiple different uh errors and exceptions that you can get. So as if you're building a full scale algo, you
+45:1445 minutes, 14 secondshave to be well versed with what errors and exceptions you get as well. Um uh then there is a tab for your user.
+45:2145 minutes, 21 secondsThis is your basic information that you have of your account.
+45:2445 minutes, 24 secondsUh there is an orders tab that is there on how to place different type of orders. So a buy or a sell order, uh stop-loss order. Um there is a tab
+45:3445 minutes, 34 secondsfor orders whether it's an aftermarket order as well a cover market cover order iceberg order depending on your strategy type [music] you have just the variety
+45:4245 minutes, 42 secondstab here in the order placement has multiple different forms right your order type also market order limit order stop-loss order multiple different
+45:5045 minutes, 50 secondstypes uh validity product there is market protection as well um so a lot more is there on the kite
+45:5845 minutes, 58 secondsAPIs than the algo that we touched last so you have a section of GTT orders, you could place alerts as well.
+46:0546 minutes, 5 secondsUh you could we have a portfolio API that lets you track your positions and your holdings. Yeah.
+46:1046 minutes, 10 secondsUm then you have your data which is your market code. The the instruments API tells you all the instruments that are available to you.
+46:1846 minutes, 18 secondsUh this is across NSE BS.
+46:2046 minutes, 20 secondsSo when you when you pointed the agent to that URL uh and asked it to learn it's it it is going to learn all the everything everything it knows that this is for the kite API.
+46:2946 minutes, 29 secondsUnderstood. So it knows everything by context. Yeah. Even mutual funds. I see.
+46:3246 minutes, 32 secondsExactly. So everything is available here in the APIs. So if you were doing this for the first time, it's good to go
+46:4046 minutes, 40 secondsthrough all of this, learn as [music] much possible of what is available and then maybe build your algo slowly piece by piece.
+46:4746 minutes, 47 secondsThen you have websocket streaming which is basically your live ticks that are coming. We have used websocket in our previous video in in this video as well.
+46:5646 minutes, 56 secondsSo the the ticks change here as well. So constantly monitoring the websocket as well. You have historical data. So if you were doing back test
+47:0447 minutes, 4 secondsand you wanted historical data, uh you have it from a minute interval all the way to hourly, daily and longer. Understood? Yeah.
+47:1347 minutes, 13 secondsUm [music] yeah. So mutual funds margin calculations.
+47:1747 minutes, 17 secondsUh one very good thing about uh the APIs here is the [music] uh in in your margin you have charges API. So when you are
+47:2447 minutes, 24 secondsdoing back tests and you want to know exactly what you're being charged, you're being charged as well. So in your back test, it makes it more robust.
+47:3247 minutes, 32 secondsCorrect. Yeah. You obviously have to factor in your charges. Exactly. Slippages.
+47:3747 minutes, 37 secondsSlippages. So while slippages, you can put a percentage because you can't recreate the market. But charges API gives you exactly the charges that you're getting charged as well.
+47:4647 minutes, 46 secondsSo this is a good API that is I mean of course we will do a back testing video if if there is demand from uh people. Yeah.
+47:5447 minutes, 54 secondsThen we can define an algo and back test it.
+47:5747 minutes, 57 secondsBut let's see what the users uh you know our audience want. Yeah. Based on that we'll take a call.
+48:0448 minutes, 4 secondsSo yeah this is mostly all the APIs that are there. Um again if there is something you want to know you could just chat with uh
+48:1148 minutes, 11 secondschat yeah withex and ask it can I do this order placement type or that data if it's available or not and codec.
+48:1848 minutes, 18 secondsSo this this is a good starting point for anyone building an algo. Just give this URL the agent setup one and ask it to learn and then start conversing about your algo.
+48:2948 minutes, 29 secondsYeah.
+48:2948 minutes, 29 secondsGreat. Okay. So, uh thank you so much Ashai. So, this was u a very basic
+48:3848 minutes, 38 secondsfully automated algo. Although basic I think it's a great starting point for uh especially for someone like me who has
+48:4548 minutes, 45 secondszero coding language uh coding uh experience, zero tech experience. uh I know a little bit of markets and uh
+48:5448 minutes, 54 secondsalong with uh you know with the help of LLMs now I can aspire to build my own algo
+49:0149 minutes, 1 secondright so thank you so much um and uh I hope you guys like this video please do comment and let us know and we'll see
+49:1049 minutes, 10 secondsyou guys in the next
+

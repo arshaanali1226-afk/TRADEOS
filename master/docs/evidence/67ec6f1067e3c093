@@ -1,0 +1,9 @@
+            size          sum
+side style                   
+-1   fixed    65  -164.081248
+ 1   fixed    99 -1055.824388
+time
+2025   -403.892279
+2026   -816.013357
+Name: pnl, dtype: float64
+Checks passed

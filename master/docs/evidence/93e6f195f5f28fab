@@ -1,0 +1,34 @@
+fit 1 22743
+fit 7 22677
+fit 28 22446
+policy         agent  basket  cash   long  short  trend
+panel    days                                          
+core     1     -8.42  -39.79   0.0  -8.42   0.00 -36.42
+         7     -3.35  -12.87   0.0  -3.90  -6.82  -0.02
+         28     4.16   -7.79   0.0   4.16   1.80  -5.63
+external 1    -31.91  -46.69   0.0 -31.91   0.00 -33.74
+         7     -3.03  -21.01   0.0  -9.52  24.52   4.68
+         28   -18.57  -17.39   0.0 -18.57  13.84  -9.67
+   panel  days policy  cost  periods  trades  wins  return_pct  dd_pct  net_ex3
+    core     1  agent     1      726     188    83       -8.42   15.32 -1681.88
+    core     1  agent     2      726     188    76      -18.20   21.74 -2620.06
+    core     7  agent     1      103     102    44       -3.35   16.29 -1576.84
+    core     7  agent     2      103     102    42       -9.21   19.25 -2119.16
+    core    28  agent     1       25      25    12        4.16   12.51 -1538.42
+    core    28  agent     2       25      25    12        2.60   13.03 -1662.93
+external     1  agent     1      726     320   125      -31.91   33.49 -4583.70
+external     1  agent     2      726     320   122      -43.79   44.52 -5634.53
+external     7  agent     1      103      92    38       -3.03   17.77 -2831.69
+external     7  agent     2      103      92    36       -8.49   21.02 -3299.92
+external    28  agent     1       25      19     5      -18.57   24.12 -2984.63
+external    28  agent     2       25      19     5      -19.47   24.82 -3050.72
+brier wins 4
+                       size      mean
+panel    side uptrend                
+core     -1   False       2 -0.003164
+          1   False     147  0.005355
+              True      166 -0.006859
+external -1   False       4  0.070325
+              True        1  0.187056
+          1   False     269 -0.009768
+              True      157 -0.010335

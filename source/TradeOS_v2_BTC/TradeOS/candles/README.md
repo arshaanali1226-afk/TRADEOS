@@ -1,0 +1,10 @@
+# Binance spot | BTCUSDT and ETHUSDT
+The csv directory contains 14 research series. All timestamps are UTC. timestamp is the opening Unix millisecond, close_time is the inclusive closing millisecond. utc_open is the ISO display time. OHLC denominated in USDT per asset. Volume in units of the base asset. inventory.csv lists exact ranges.
+
+Source: public Binance spot candlesticks retrieved via the read-only connector on 29 December 2026. The five-minute records cover 29 December 2025 through 28 December 2026 inclusive. A separate daily pull in source/ begins on 1 December 2025 for monthly coverage and cross-checks. It overlaps the research series. Do not count these records twice.
+
+Hour/day/multiday bars use first open, maximum high, minimum low, last close and summed volume. Multi-day intervals are consecutive non-overlapping fixed durations anchored to the end of the sample (29 December 2026 00:00 UTC). Only the leading remainder is excluded. These differ from exchange-native week and three-day boundaries. 1M covers the last 12 completed calendar months (Dec 2025 through Nov 2026). December 2026 was incomplete. For extensions retain the same anchor. Completed higher bars are joined by closing time without future candles.
+
+All 210,240 base bars checked for contiguous times, duplicates and OHLC consistency. The 730 overlapping daily OHLCV records match the separate daily feed to absolute tolerance 1e-7. No gap filling. All timeframes represent overlapping observations.
+
+replay.csv tests ingestion using a 3/8 EMA rule per interval, then 8/40 on five-minute bars alone and with closed hourly and daily trend confirmation. One 10,000 simulated USDT account per run, shared by both assets. Entry at next open, 19.9% target per asset with trims, UTC end-of-day flattening for 5m/1h and liquidation at sample end. Fees 0.15% plus slippage 0.05% per side. A 5% drawdown at close blocks new entries and liquidates next open. Halted accounts remain cash thereafter. No taxes or currency conversion. No model retraining. Short histories and previously viewed data preclude independent performance conclusions.

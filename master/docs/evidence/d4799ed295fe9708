@@ -1,0 +1,12 @@
+test_closed_daily_and_breakout (test_v13.Tests.test_closed_daily_and_breakout) ... ok
+test_config (test_v13.Tests.test_config) ... ok
+test_double_cost_and_limit (test_v13.Tests.test_double_cost_and_limit) ... ok
+test_expiry_rollback_and_minimum (test_v13.Tests.test_expiry_rollback_and_minimum) ... ok
+test_operator_halt_persists (test_v13.Tests.test_operator_halt_persists) ... ok
+test_replay_idempotent (test_v13.Tests.test_replay_idempotent) ... ok
+test_restart_and_duplicate (test_v13.Tests.test_restart_and_duplicate) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.091s
+
+OK

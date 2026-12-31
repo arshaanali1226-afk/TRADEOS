@@ -1,0 +1,21 @@
+from .agent import pd,OUT
+def load(k):return pd.read_csv(OUT/(k+'.csv'))
+def table(d):return '<div>'+d.to_html(index=False,border=0,float_format=lambda x:f'{x:,.2f}',na_rep='—')+'</div>'
+r=load('combined').query('delay==0')
+d=load('combined_trades').query('mode=="agent" and delay==0')
+s=load('results').query('delay==0 and mode in ["all","agent","short"]')
+h="""<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>TradeOS 3.2 | Adaptive replay</title>
+<style>body{max-width:980px;margin:4% auto;padding:0 5%;font:16px/1.55 system-ui;color:#153445}h1{font-size:clamp(28px,5vw,44px);line-height:1.12}h2{margin:1.8em 0 .3em}small{color:#097463;font-weight:bold;letter-spacing:.08em}div{overflow:auto}table{border-collapse:collapse;font:14px monospace;width:100%}th,td{text-align:right;padding:9px;white-space:nowrap}th{background:#173949;color:white}tr:nth-child(even){background:#eff6f6}aside{padding:18px;background:#fff0dd;border-left:4px solid #cd642a}</style>
+<small>TRADEOS 3.2 &nbsp; / &nbsp; 57 ASSETS &nbsp; / &nbsp; HISTORICAL SIMULATION</small>
+<h1>Choosing by recent profitability trailed choosing by volume</h1>
+<aside>One ₹10,000 account, 1 January 2025 through 28 December 2026. The adaptive replay ended at ₹9,798.99. Its 136 longs lost ₹1,133.42 and 169 synthetic shorts gained ₹932.41. Keeping cash would have preserved the starting balance. No version qualified for deployment.</aside>
+<h2>Execution sensitivity</h2>Returns in percent. Agent ranks qualified signals by recent net returns. All picks the largest relative volume among current triggers without the profitability filter. Short uses the adaptive filter on shorts only. Late adds one four-hour bar. Double reprices the original trades with twice the costs."""
+h+=table(load('robust').pivot(index='mode',columns='case',values='return_pct').reset_index())
+h+='<h2>Fibonacci comparison</h2>Pullbacks use the previous 55 bars’ ordered highs and lows, a trend and a candle reclaiming a retracement. Fibonacci levels of 38.2%, 61.8% and 78.6% compete with 33%, 55% and 72%. The filtered Fibonacci-only account lost 3.52% versus 8.95% lost at comparison levels. Different entries and sample sizes prevent attributing that difference to the ratios. Only 38.2% made it into the combined adaptive book. Those 40 trades lost ₹180.82.'
+h+=table(d.groupby('rule').pnl.agg(['size','sum','mean']).reset_index())
+h+='<h2>Account comparisons</h2>Raw variants rank by volume. No_fib omits Fibonacci triggers. Protected stops entries after 5% drawdown and ended at ₹9,580.22. Other accounts continue for diagnosis. PF is profit factor, DD is marked drawdown, and the last column removes the best three winning trades in currency units.'
+h+=table(r.drop(columns='delay'))
+h+='<h2>Separate universes</h2>Early uses 20 core assets in 2023–24. Core, reserve and additional use 20, 20 and 17 assets respectively in 2025–26. Each replay learns independently. Prior research has used these histories.'
+h+=table(s.pivot(index='panel',columns='mode',values='ret_pct').reset_index())
+h+='<h2>Decision rule</h2><p>At each four-hour close, directional efficiency above 18% over 42 bars defines a trend. Candidates include breakouts, compression releases, failed breaks and pullbacks in either direction. Each strategy, side and regime collects hypothetical outcomes from all symbols over 180 days. Only settled trades contribute. The score is summed net return divided by sample count plus 30. At least 20 observations and a score above 0.10% are required. Correlated trades can inflate evidence. Highest score wins, with relative volume breaking ties. Otherwise the account waits.</p><p>One position at next open. Stop distance is 1.6 times 14-bar average true range clipped to 1.2–6%. Targets are twice that distance. Expiry is 18 bars. Stops take priority if both prices trade. Size targets 0.5% risk including baseline friction with exposure capped at 15%. Gaps can exceed this. Standard fees and slippage total 20 basis points per side. Shorts assume an extra basis point per four hours. These are spot-based simulations with no verified borrow availability, funding, liquidations, taxes, depth or FX movement. No prospective validation or real orders.</p>'
+(OUT/'TradeOS_Agent.html').write_text(h)

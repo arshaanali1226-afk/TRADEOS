@@ -1,0 +1,12 @@
+{
+  "source": {
+    "commit_sha": "06d46d4141ce61898c583cf65758b72bf3811d6b"
+  },
+  "archive": {
+    "archive_format": "tar",
+    "sediment_file_id": "file_00000000a70091faa91b80048a42c044",
+    "content_hash": "sha256:527a36064e8b456e5339c4c3ad885a14ed15e956998e4a988118883d5d16a9ba",
+    "size_bytes": 3768320,
+    "file_count": 4
+  }
+}

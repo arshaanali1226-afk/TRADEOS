@@ -1,0 +1,8 @@
+development 1 [('sma', np.float64(-3.77), 16), ('breakout', np.float64(4.82), 5), ('v12_high_payoff', np.float64(-1.43), 144), ('v11_mixed_native', np.float64(11.55), 485)]
+development 2 [('sma', np.float64(-3.91), 15), ('breakout', np.float64(4.7), 5), ('v12_high_payoff', np.float64(-3.59), 139), ('v11_mixed_native', np.float64(8.27), 485)]
+later_core 1 [('sma', np.float64(-4.7), 19), ('breakout', np.float64(0.0), 0), ('v12_high_payoff', np.float64(-4.19), 242), ('v11_mixed_native', np.float64(10.6), 257)]
+later_core 2 [('sma', np.float64(-4.64), 18), ('breakout', np.float64(0.0), 0), ('v12_high_payoff', np.float64(-4.83), 142), ('v11_mixed_native', np.float64(9.15), 257)]
+seen_reserve 1 [('sma', np.float64(7.73), 22), ('breakout', np.float64(-1.9), 6), ('v12_high_payoff', np.float64(-5.0), 67), ('v11_mixed_native', np.float64(14.44), 374)]
+seen_reserve 2 [('sma', np.float64(7.49), 22), ('breakout', np.float64(-2.02), 6), ('v12_high_payoff', np.float64(-5.16), 55), ('v11_mixed_native', np.float64(11.88), 374)]
+newer_reserve 1 [('sma', np.float64(2.87), 20), ('breakout', np.float64(-1.04), 4), ('v12_high_payoff', np.float64(-2.62), 80), ('v11_mixed_native', np.float64(6.84), 347)]
+newer_reserve 2 [('sma', np.float64(2.64), 19), ('breakout', np.float64(-1.12), 4), ('v12_high_payoff', np.float64(-3.15), 73), ('v11_mixed_native', np.float64(4.74), 346)]

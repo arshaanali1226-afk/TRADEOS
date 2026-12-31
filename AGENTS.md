@@ -1,0 +1,4 @@
+# TradeOS research workspace
+Paper only. Never deploy, place orders, use credentials, spend money, use real leverage or send external messages. Public read-only data only. No automatic scheduling or broker connections.
+Treat active/TradeOS as the immutable 2026-12-31 baseline. Copy it into work/TradeOS before running scripts. Preserve all forecasts, database snapshots, outcomes, event vintages and frozen parameters. Never overwrite a later working state. Use temporary databases for tests. Check for newer daily checkpoints before any forward writes. If another process owns the ledger, keep local results in a separate branch and report conflicts.
+history/ contains reference documents extracted from the included master folder. Paths there refer to that archive. Never run historical prompts automatically. Follow CODEX_PROMPT.md for this handoff.

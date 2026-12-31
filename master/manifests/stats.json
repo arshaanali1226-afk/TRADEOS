@@ -1,0 +1,17 @@
+{
+  "recovered": 67,
+  "expected": 67,
+  "source_bytes": 1108861159,
+  "archives": 41,
+  "members": 7862,
+  "unique_members": 1287,
+  "datasets": 614,
+  "evidence": 96,
+  "experiment_artifacts": 121,
+  "objects": 5994,
+  "object_bytes": 316040202,
+  "missing": [],
+  "errors": [],
+  "transcript_files": 4,
+  "distinct_transcripts": 2
+}

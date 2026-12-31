@@ -1,0 +1,38 @@
+   panel  policy  cost  trades  wins  return_pct  dd_pct  net_ex3
+external   model     1      31    22       24.52    7.12  1375.18
+external   model     2      31    22       19.99    7.68   985.37
+external   equal     1     103    61        1.12   17.59  -826.79
+external   equal     2     103    57      -10.89   24.49 -1973.49
+external matched     1      31    21       12.47    8.98   497.35
+external matched     2      31    21        8.34    9.74   130.75
+external    late     1      31    18       18.92   10.70   769.51
+external    late     2      31    18       14.60   11.55   394.06
+    core   model     1      11     4       -6.82    9.47 -1161.24
+    core   model     2      11     4       -8.12    9.79 -1256.72
+    core   equal     1     103    50       -6.20   14.64 -1248.23
+    core   equal     2     103    45      -17.37   22.45 -2295.90
+    core matched     1      11     4       -0.90    3.35  -491.86
+    core matched     2      11     4       -2.25    3.64  -589.23
+    core    late     1      11     5        1.07    3.49  -424.52
+    core    late     2      11     5       -0.27    3.62  -522.57
+reserved   model     1      51    32       38.20    7.07  2145.29
+reserved   model     2      51    30       30.04    7.76  1440.89
+reserved   equal     1     103    55        4.22   13.18  -399.99
+reserved   equal     2     103    52       -8.14   21.16 -1572.63
+reserved matched     1      51    29       15.79    8.35   788.75
+reserved matched     2      51    27        8.83    9.51   155.11
+reserved    late     1      51    31       23.45    8.27  1111.24
+reserved    late     2      51    29       16.10    9.27   456.22
+panel     entry
+core      2025     -548.877112
+          2026     -133.406991
+external  2025      648.993596
+          2026     1802.732311
+reserved  2025     1314.761379
+          2026     2505.542100
+Name: pnl, dtype: float64
+panel
+core         5
+external     5
+reserved    26
+Name: asset, dtype: int64

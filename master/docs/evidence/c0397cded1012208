@@ -1,0 +1,18 @@
+development_breakout_1.sqlite: integrity ok; all positions settled; protective stop present
+development_breakout_2.sqlite: integrity ok; all positions settled; protective stop present
+development_sma_1.sqlite: integrity ok; all positions settled; protective stop present
+development_sma_2.sqlite: integrity ok; all positions settled; protective stop present
+later_core_breakout_1.sqlite: integrity ok; all positions settled; protective stop present
+later_core_breakout_2.sqlite: integrity ok; all positions settled; protective stop present
+later_core_sma_1.sqlite: integrity ok; all positions settled; protective stop present
+later_core_sma_2.sqlite: integrity ok; all positions settled; protective stop present
+newer_reserve_breakout_1.sqlite: integrity ok; all positions settled; protective stop present
+newer_reserve_breakout_2.sqlite: integrity ok; all positions settled; protective stop present
+newer_reserve_sma_1.sqlite: integrity ok; all positions settled; protective stop present
+newer_reserve_sma_2.sqlite: integrity ok; all positions settled; protective stop present
+seen_reserve_breakout_1.sqlite: integrity ok; all positions settled; protective stop present
+seen_reserve_breakout_2.sqlite: integrity ok; all positions settled; protective stop present
+seen_reserve_sma_1.sqlite: integrity ok; all positions settled; protective stop present
+seen_reserve_sma_2.sqlite: integrity ok; all positions settled; protective stop present
+368 legacy files byte-identical; v11/data.py intentional dependency-isolation change
+32 unique comparison rows; 16 new strategy accounts; 16 existing-strategy controls

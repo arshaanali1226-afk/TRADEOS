@@ -1,0 +1,13 @@
+# What the published evidence supports
+
+| Research source | Public evidence | Use in TradeOS |
+|---|---|---|
+| [Federico Cardoso, Hummingbot](https://hummingbot.org/blog/directional-trading-with-macd-and-bollinger-bands/) | Author reports a live 334-trade experiment and a negative 1.538% net result. The post links code. No independent broker audit here. | BB-MACD uses the published long condition. Bollinger %B below 0.2, positive MACD histogram and negative MACD line. Our spot pairs, hourly resolution, fees, position sizing, stop and time exit differ from his derivatives experiment. |
+| [Rob Carver, pysystemtrade](https://github.com/pst-group/pysystemtrade) and [futures account review](https://qoppac.blogspot.com/2023/05/trading-and-investing-performance-year.html) | Public system code and first-person account performance for a portfolio of rules. No isolated verified stream of EWMAC orders. | EWMAC uses the 16 vs 64 EMA difference divided by exponentially weighted price-change volatility. TradeOS adds a 1.0 crossing and common exits. No allocation or profit claims transferred. |
+| [Mark Minervini, 2021 US Investing Championship standings](https://financial-competitions.com/previousstandings/2022/1/18/december-31-standings) and [third-party Trend Template screener](https://github.com/icedevil2001/mark_minervini_stock_screener) | The competition lists +334.8% in a verified account category. The independent screener does not document how he traded that account. | Equity-only research lead. Excluded from the crypto study. No attribution of the return to the repository. |
+| [QuantConnect Hybrid](https://www.quantconnect.com/league/19198/hybrid/) | A strategy description alone cannot establish brokerage fills or attribution to one trader. | Excluded. |
+| [Binance spot market reference](https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/market) | Exchange-reported candles, aggregate prints and depth. Public trades do not identify the trader or strategy. | Read-only observations via Binance market data. No wallet, API keys or trading permissions. |
+
+Donchian and EMA are mechanical comparisons. The source repositories above are reading references. The release uses local implementations. No third-party bot or wallet code is executed. The previous release's independent rule comparisons remain in STRATEGIES.md and comparison/.
+
+A verified implementation would require attributable fills with timestamps, sizes, sides, fees and account reconciliation, plus the exact deployed rule version. None of the reviewed links established all of these for a profitable transferable strategy. A verified account result cannot identify the algorithm responsible.

@@ -1,0 +1,8 @@
+# TradeOS 3.5 • BTC information study
+Run python -m v35.run then python -m v35.check in TradeOS with the v3.4 environment. No network or routing. Keep the experimental models offline.
+
+Binance BTCUSDT USD-M funding history, 3650 rows from September 2023, strictly earlier observations with 12-hour maximum age. CSV timestamps are milliseconds UTC. Rates are fractions. Features use latest, direction-adjusted and trailing weekly average funding. The Bitcoin variant adds 4h, daily and weekly BTC returns, relative performance, rolling correlation and universe breadth. The combined variant uses both. The 180 four-hour BTC open interest snapshots in oi.csv cover only a recent month and are excluded. No matching multiyear book, cross-exchange or liquidation history. Funding is a predictor only. Costs remain v3.4 estimates with synthetic shorts.
+
+All models use the same 29,227 pre-2025 training and 32,504 later test setups. Baseline uses archived v3.4 predictions. Test runs January 2025 through December 28 2026 across 57 assets, one account per scenario. Labels use fixed barriers while trades use dynamic exits. metrics.csv year 0 combines both years. Lower Brier error is better. All models missed the constant training-rate benchmark. Overlapping opportunities and reused history limit independence.
+
+Combined full return improved from −14.93% to −9.15% but drawdown reached 19.74%. Protected returned +1.25% before stopping permanently at a 5% drawdown trigger. Excluding three largest gains leaves −158.83 units on the 10,000 scale. Double doubles charges. Late delays one bar. Only protected activates the halt. No deployment.
